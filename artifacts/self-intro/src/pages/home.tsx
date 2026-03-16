@@ -2,62 +2,99 @@ import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
 import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather } from "lucide-react";
 
+function Editable({
+  as: Tag = "span",
+  className = "",
+  children,
+}: {
+  as?: keyof JSX.IntrinsicElements;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Tag
+      contentEditable
+      suppressContentEditableWarning
+      spellCheck={false}
+      className={`outline-none cursor-text rounded transition-all duration-150
+        hover:bg-primary/5 focus:bg-primary/8 focus:ring-1 focus:ring-primary/20 px-1 -mx-1
+        ${className}`}
+    >
+      {children}
+    </Tag>
+  );
+}
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      {/* 편집 안내 */}
+      <div className="fixed top-3 right-4 z-50 text-xs text-muted-foreground/60 bg-background/80 backdrop-blur-sm border border-border/40 rounded-full px-3 py-1.5 shadow-sm select-none">
+        ✏️ 텍스트를 클릭하면 직접 수정할 수 있어요
+      </div>
+
       {/* 1. HERO SECTION */}
       <Section className="min-h-[90vh] pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background to-secondary/30 -z-10" />
-        
+
         <FadeIn delay={0.1} direction="up" className="flex flex-col items-center text-center space-y-8">
           <div className="inline-flex items-center rounded-full px-4 py-1.5 bg-secondary/80 text-muted-foreground text-sm font-medium border border-border/50 shadow-sm mb-4">
-            기독교인이자 직장인으로 살아가는 사람
+            <Editable>기독교인이자 직장인으로 살아가는 사람</Editable>
           </div>
-          
+
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-foreground leading-[1.15] tracking-tight">
-            "믿음으로 살고, <br className="md:hidden"/>일상으로 증명하는 사람"
+            <Editable>"믿음으로 살고, 일상으로 증명하는 사람"</Editable>
           </h1>
-          
+
           <div className="h-12 w-[1px] bg-border my-6"></div>
-          
+
           <div className="space-y-4">
-            <h2 className="text-2xl font-serif font-medium text-foreground">임형준</h2>
+            <h2 className="text-2xl font-serif font-medium text-foreground">
+              <Editable>홍길동</Editable>
+            </h2>
             <p className="text-muted-foreground max-w-lg mx-auto text-base md:text-lg leading-relaxed">
-              하루하루를 성실하게 살아가며,<br className="hidden md:block"/>
-              신앙과 일상을 연결하려는 평범한 직장인입니다.<br/>
-              요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
+              <Editable>
+                하루하루를 성실하게 살아가며, 신앙과 일상을 연결하려는 평범한 직장인입니다.
+                요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
+              </Editable>
             </p>
           </div>
         </FadeIn>
       </Section>
+
       {/* 2. SCRIPTURE SECTION */}
       <Section className="bg-secondary/40 border-y border-border/30">
         <FadeIn delay={0.2} className="flex flex-col items-center text-center max-w-2xl mx-auto space-y-10">
           <Feather className="w-8 h-8 text-primary/40" strokeWidth={1} />
-          
+
           <blockquote className="space-y-6">
             <p className="font-serif text-2xl md:text-3xl text-foreground leading-relaxed text-balance">
-              "여호와는 나의 목자시니<br />내게 부족함이 없으리로다"
+              <Editable>"여호와는 나의 목자시니 내게 부족함이 없으리로다"</Editable>
             </p>
             <footer className="text-sm font-medium tracking-widest text-primary uppercase">
-              시편 23:1
+              <Editable>시편 23:1</Editable>
             </footer>
           </blockquote>
-          
+
           <div className="w-16 h-[1px] bg-border mx-auto"></div>
-          
+
           <p className="text-muted-foreground leading-loose">
-            바쁜 일상과 치열한 경쟁 속에서도 이 말씀 하나가 저를 붙들어줍니다.<br />
-            모든 것이 그분의 손 안에 있다는 고요한 확신.<br />
-            그 믿음이 저의 하루를 더 단단하게 만들어줍니다.
+            <Editable>
+              바쁜 일상과 치열한 경쟁 속에서도 이 말씀 하나가 저를 붙들어줍니다.
+              모든 것이 그분의 손 안에 있다는 고요한 확신.
+              그 믿음이 저의 하루를 더 단단하게 만들어줍니다.
+            </Editable>
           </p>
         </FadeIn>
       </Section>
+
       {/* 3. VALUES / MISSION / PROJECTS */}
       <Section>
         <FadeIn className="text-center mb-16">
           <h2 className="text-3xl font-serif text-foreground mb-4">가치관 · 사명 · 프로젝트</h2>
-          <p className="text-muted-foreground">제가 지향하고 실천하고자 하는 삶의 방향입니다.</p>
+          <p className="text-muted-foreground">
+            <Editable>제가 지향하고 실천하고자 하는 삶의 방향입니다.</Editable>
+          </p>
         </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -68,8 +105,12 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-serif text-foreground mb-3">가치관</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">성실함, 진정성, 깊이 있는 관계</strong>
-                보이지 않는 곳에서도 책임을 다하고, 겉치레보다는 마음의 진심을 담아 사람을 대합니다.
+                <strong className="text-foreground block mb-2 font-medium">
+                  <Editable>성실함, 진정성, 깊이 있는 관계</Editable>
+                </strong>
+                <Editable>
+                  보이지 않는 곳에서도 책임을 다하고, 겉치레보다는 마음의 진심을 담아 사람을 대합니다.
+                </Editable>
               </p>
             </div>
           </FadeIn>
@@ -81,8 +122,12 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-serif text-foreground mb-3">삶의 사명</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">속한 자리에서 빛과 소금으로</strong>
-                대단한 업적보다는 제가 머무는 가정, 직장, 공동체 안에서 선한 영향력을 흘려보내는 것입니다.
+                <strong className="text-foreground block mb-2 font-medium">
+                  <Editable>속한 자리에서 빛과 소금으로</Editable>
+                </strong>
+                <Editable>
+                  대단한 업적보다는 제가 머무는 가정, 직장, 공동체 안에서 선한 영향력을 흘려보내는 것입니다.
+                </Editable>
               </p>
             </div>
           </FadeIn>
@@ -94,90 +139,102 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-serif text-foreground mb-3">프로젝트</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">신앙과 일상의 기록</strong>
-                직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로 엮어내는 작업을 이어가고 있습니다.
+                <strong className="text-foreground block mb-2 font-medium">
+                  <Editable>신앙과 일상의 기록</Editable>
+                </strong>
+                <Editable>
+                  직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로 엮어내는 작업을 이어가고 있습니다.
+                </Editable>
               </p>
             </div>
           </FadeIn>
         </div>
       </Section>
+
       {/* 4. CURRENT LIFE */}
       <Section className="bg-secondary/20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <FadeIn direction="right">
             <div className="relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border border-border bg-white">
-              {/* Image Placeholder representing daily life - Using Unsplash directly with an HTML comment as instructed */}
-              {/* calm cozy coffee shop desk with notebook minimal warm aesthetic */}
-              <img 
-                src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?w=800&q=80&auto=format&fit=crop" 
-                alt="일상의 기록" 
+              <img
+                src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?w=800&q=80&auto=format&fit=crop"
+                alt="일상의 기록"
                 className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 grayscale-[20%] sepia-[10%]"
               />
             </div>
           </FadeIn>
-          
+
           <FadeIn direction="left" className="space-y-6">
-            <h2 className="text-3xl font-serif text-foreground">지금, 여기에서의 삶</h2>
-            
+            <h2 className="text-3xl font-serif text-foreground">
+              <Editable>지금, 여기에서의 삶</Editable>
+            </h2>
+
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                평일에는 평범한 직장인으로 제게 맡겨진 업무에 최선을 다합니다. 
-                치열한 회의와 끝없는 메일 속에서도 마음의 여유와 친절함을 잃지 않으려 노력합니다.
+                <Editable>
+                  평일에는 평범한 직장인으로 제게 맡겨진 업무에 최선을 다합니다.
+                  치열한 회의와 끝없는 메일 속에서도 마음의 여유와 친절함을 잃지 않으려 노력합니다.
+                </Editable>
               </p>
               <p>
-                주말이면 교회 공동체의 일원으로 돌아가 예배하고 교제하며 영적인 재충전의 시간을 갖습니다. 
-                서로의 삶을 나누는 시간이 제게는 가장 큰 기쁨입니다.
+                <Editable>
+                  주말이면 교회 공동체의 일원으로 돌아가 예배하고 교제하며 영적인 재충전의 시간을 갖습니다.
+                  서로의 삶을 나누는 시간이 제게는 가장 큰 기쁨입니다.
+                </Editable>
               </p>
               <p>
-                퇴근 후의 고요한 저녁 시간. 따뜻한 차 한 잔을 곁에 두고 책을 읽거나 일기를 씁니다. 
-                세상의 속도에 휩쓸리지 않고, 나만의 보폭으로 걷기 위한 아주 작은 의식입니다.
+                <Editable>
+                  퇴근 후의 고요한 저녁 시간. 따뜻한 차 한 잔을 곁에 두고 책을 읽거나 일기를 씁니다.
+                  세상의 속도에 휩쓸리지 않고, 나만의 보폭으로 걷기 위한 아주 작은 의식입니다.
+                </Editable>
               </p>
             </div>
           </FadeIn>
         </div>
       </Section>
+
       {/* 5. LINKS & FOOTER */}
       <Section className="pb-12 pt-24 text-center">
         <FadeIn className="space-y-10">
           <h2 className="text-2xl font-serif text-foreground">더 많은 이야기 나누기</h2>
-          
+
           <div className="flex flex-wrap justify-center gap-4">
-            <a 
-              href="mailto:hello@example.com" 
+            <a
+              href="mailto:hello@example.com"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
             >
               <Mail className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="font-medium">이메일</span>
             </a>
-            
-            <a 
-              href="#" 
+
+            <a
+              href="#"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
             >
               <BookOpen className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="font-medium">블로그</span>
             </a>
 
-            <a 
-              href="#" 
+            <a
+              href="#"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
             >
               <Instagram className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="font-medium">인스타그램</span>
             </a>
 
-            <a 
-              href="#" 
+            <a
+              href="#"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
             >
               <Link2 className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="font-medium">노션 이력서</span>
             </a>
           </div>
-          
+
           <div className="pt-20">
             <p className="text-xs text-muted-foreground/60 tracking-wider">
-              © {new Date().getFullYear()} HONG GIL DONG. ALL RIGHTS RESERVED.
+              © {new Date().getFullYear()} <Editable as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
             </p>
           </div>
         </FadeIn>
