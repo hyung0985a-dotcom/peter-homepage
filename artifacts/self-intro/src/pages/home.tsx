@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
-import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather, Pencil, Users } from "lucide-react";
+import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather, Pencil } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 function Editable({
