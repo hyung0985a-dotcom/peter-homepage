@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
-import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather } from "lucide-react";
+import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather, Pencil, Users } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 function Editable({
@@ -119,7 +119,8 @@ export default function Home() {
           </p>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* 가치관 · 사명 — 2열 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto w-full mb-8">
           <FadeIn delay={0.1} className="group">
             <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
               <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
@@ -153,19 +154,63 @@ export default function Home() {
               </p>
             </div>
           </FadeIn>
+        </div>
 
-          <FadeIn delay={0.3} className="group">
+        {/* 구분선 */}
+        <div className="flex items-center gap-4 my-4 max-w-2xl mx-auto w-full">
+          <div className="flex-1 h-[1px] bg-border/50" />
+          <span className="text-xs text-muted-foreground/50 tracking-widest uppercase">Projects</span>
+          <div className="flex-1 h-[1px] bg-border/50" />
+        </div>
+
+        {/* 프로젝트 — 3열 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
+          <FadeIn delay={0.1} className="group">
             <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
               <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
                 <BookOpen className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-xl font-serif text-foreground mb-3">프로젝트</h3>
+              <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 1</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 <strong className="text-foreground block mb-2 font-medium">
                   <Editable id="project-title">신앙과 일상의 기록</Editable>
                 </strong>
                 <Editable id="project-desc">
                   직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로 엮어내는 작업을 이어가고 있습니다.
+                </Editable>
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.2} className="group">
+            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
+              <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+                <Pencil className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 2</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                <strong className="text-foreground block mb-2 font-medium">
+                  <Editable id="project2-title">프로젝트 제목을 입력하세요</Editable>
+                </strong>
+                <Editable id="project2-desc">
+                  이 프로젝트에 대한 간단한 설명을 적어주세요. 어떤 동기로 시작했는지, 무엇을 만들고 싶은지 담아보세요.
+                </Editable>
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.3} className="group">
+            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
+              <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
+                <Users className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 3</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                <strong className="text-foreground block mb-2 font-medium">
+                  <Editable id="project3-title">프로젝트 제목을 입력하세요</Editable>
+                </strong>
+                <Editable id="project3-desc">
+                  이 프로젝트에 대한 간단한 설명을 적어주세요. 어떤 사람들과 함께하고 싶은지도 나눠보세요.
                 </Editable>
               </p>
             </div>
