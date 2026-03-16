@@ -5,7 +5,6 @@ import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather } from "luci
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      
       {/* 1. HERO SECTION */}
       <Section className="min-h-[90vh] pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background to-secondary/30 -z-10" />
@@ -22,7 +21,7 @@ export default function Home() {
           <div className="h-12 w-[1px] bg-border my-6"></div>
           
           <div className="space-y-4">
-            <h2 className="text-2xl font-serif font-medium text-foreground">홍길동</h2>
+            <h2 className="text-2xl font-serif font-medium text-foreground">임형준</h2>
             <p className="text-muted-foreground max-w-lg mx-auto text-base md:text-lg leading-relaxed">
               하루하루를 성실하게 살아가며,<br className="hidden md:block"/>
               신앙과 일상을 연결하려는 평범한 직장인입니다.<br/>
@@ -31,7 +30,6 @@ export default function Home() {
           </div>
         </FadeIn>
       </Section>
-
       {/* 2. SCRIPTURE SECTION */}
       <Section className="bg-secondary/40 border-y border-border/30">
         <FadeIn delay={0.2} className="flex flex-col items-center text-center max-w-2xl mx-auto space-y-10">
@@ -55,7 +53,6 @@ export default function Home() {
           </p>
         </FadeIn>
       </Section>
-
       {/* 3. VALUES / MISSION / PROJECTS */}
       <Section>
         <FadeIn className="text-center mb-16">
@@ -104,7 +101,6 @@ export default function Home() {
           </FadeIn>
         </div>
       </Section>
-
       {/* 4. CURRENT LIFE */}
       <Section className="bg-secondary/20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -140,7 +136,6 @@ export default function Home() {
           </FadeIn>
         </div>
       </Section>
-
       {/* 5. LINKS & FOOTER */}
       <Section className="pb-12 pt-24 text-center">
         <FadeIn className="space-y-10">
@@ -187,7 +182,6 @@ export default function Home() {
           </div>
         </FadeIn>
       </Section>
-      
     </div>
   );
 }
