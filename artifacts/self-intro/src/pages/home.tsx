@@ -330,7 +330,7 @@ export default function Home() {
           <FadeIn direction="right">
             <div className="relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border border-border bg-white">
               <img
-                src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?w=800&q=80&auto=format&fit=crop"
+                src="/photo.jpg"
                 alt="일상의 기록"
                 className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 grayscale-[20%] sepia-[10%]"
               />
