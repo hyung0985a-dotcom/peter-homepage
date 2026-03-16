@@ -23,17 +23,17 @@ export function FadeIn({ children, delay = 0, direction = "up", className = "" }
         opacity: 0,
         ...directions[direction],
       }}
-      whileInView={{
+      animate={{
         opacity: 1,
         x: 0,
         y: 0,
       }}
-      viewport={{ once: true, margin: "-10%" }}
       transition={{
-        duration: 0.8,
+        duration: 0.7,
         delay: delay,
-        ease: [0.21, 0.47, 0.32, 0.98], // elegant ease-out
+        ease: [0.21, 0.47, 0.32, 0.98],
       }}
+      style={{ pointerEvents: "auto" }}
       className={className}
     >
       {children}
