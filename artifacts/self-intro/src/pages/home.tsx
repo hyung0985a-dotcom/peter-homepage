@@ -1,21 +1,43 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
 import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 function Editable({
   as: Tag = "span",
   className = "",
   children,
+  id,
 }: {
   as?: keyof JSX.IntrinsicElements;
   className?: string;
   children: React.ReactNode;
+  id: string;
 }) {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (ref.current) {
+      const saved = localStorage.getItem(`edit_${id}`);
+      if (saved !== null) {
+        ref.current.innerText = saved;
+      }
+    }
+  }, [id]);
+
+  const handleInput = () => {
+    if (ref.current) {
+      localStorage.setItem(`edit_${id}`, ref.current.innerText);
+    }
+  };
+
   return (
     <Tag
+      ref={ref as React.Ref<HTMLElement & HTMLHeadingElement & HTMLParagraphElement>}
       contentEditable
       suppressContentEditableWarning
       spellCheck={false}
+      onInput={handleInput}
       className={`outline-none cursor-text rounded transition-all duration-150
         hover:bg-primary/5 focus:bg-primary/8 focus:ring-1 focus:ring-primary/20 px-1 -mx-1
         ${className}`}
@@ -30,7 +52,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       {/* 편집 안내 */}
       <div className="fixed top-3 right-4 z-50 text-xs text-muted-foreground/60 bg-background/80 backdrop-blur-sm border border-border/40 rounded-full px-3 py-1.5 shadow-sm select-none">
-        ✏️ 텍스트를 클릭하면 직접 수정할 수 있어요
+        ✏️ 텍스트를 클릭하면 직접 수정할 수 있어요 · 자동 저장됩니다
       </div>
 
       {/* 1. HERO SECTION */}
@@ -39,21 +61,21 @@ export default function Home() {
 
         <FadeIn delay={0.1} direction="up" className="flex flex-col items-center text-center space-y-8">
           <div className="inline-flex items-center rounded-full px-4 py-1.5 bg-secondary/80 text-muted-foreground text-sm font-medium border border-border/50 shadow-sm mb-4">
-            <Editable>기독교인이자 직장인으로 살아가는 사람</Editable>
+            <Editable id="hero-badge">기독교인이자 직장인으로 살아가는 사람</Editable>
           </div>
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-foreground leading-[1.15] tracking-tight">
-            <Editable>"믿음으로 살고, 일상으로 증명하는 사람"</Editable>
+            <Editable id="hero-tagline">"믿음으로 살고, 일상으로 증명하는 사람"</Editable>
           </h1>
 
           <div className="h-12 w-[1px] bg-border my-6"></div>
 
           <div className="space-y-4">
             <h2 className="text-2xl font-serif font-medium text-foreground">
-              <Editable>홍길동</Editable>
+              <Editable id="hero-name">홍길동</Editable>
             </h2>
             <p className="text-muted-foreground max-w-lg mx-auto text-base md:text-lg leading-relaxed">
-              <Editable>
+              <Editable id="hero-bio">
                 하루하루를 성실하게 살아가며, 신앙과 일상을 연결하려는 평범한 직장인입니다.
                 요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
               </Editable>
@@ -69,17 +91,17 @@ export default function Home() {
 
           <blockquote className="space-y-6">
             <p className="font-serif text-2xl md:text-3xl text-foreground leading-relaxed text-balance">
-              <Editable>"여호와는 나의 목자시니 내게 부족함이 없으리로다"</Editable>
+              <Editable id="scripture-verse">"여호와는 나의 목자시니 내게 부족함이 없으리로다"</Editable>
             </p>
             <footer className="text-sm font-medium tracking-widest text-primary uppercase">
-              <Editable>시편 23:1</Editable>
+              <Editable id="scripture-ref">시편 23:1</Editable>
             </footer>
           </blockquote>
 
           <div className="w-16 h-[1px] bg-border mx-auto"></div>
 
           <p className="text-muted-foreground leading-loose">
-            <Editable>
+            <Editable id="scripture-reflection">
               바쁜 일상과 치열한 경쟁 속에서도 이 말씀 하나가 저를 붙들어줍니다.
               모든 것이 그분의 손 안에 있다는 고요한 확신.
               그 믿음이 저의 하루를 더 단단하게 만들어줍니다.
@@ -93,7 +115,7 @@ export default function Home() {
         <FadeIn className="text-center mb-16">
           <h2 className="text-3xl font-serif text-foreground mb-4">가치관 · 사명 · 프로젝트</h2>
           <p className="text-muted-foreground">
-            <Editable>제가 지향하고 실천하고자 하는 삶의 방향입니다.</Editable>
+            <Editable id="values-subtitle">제가 지향하고 실천하고자 하는 삶의 방향입니다.</Editable>
           </p>
         </FadeIn>
 
@@ -106,9 +128,9 @@ export default function Home() {
               <h3 className="text-xl font-serif text-foreground mb-3">가치관</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 <strong className="text-foreground block mb-2 font-medium">
-                  <Editable>성실함, 진정성, 깊이 있는 관계</Editable>
+                  <Editable id="values-title">성실함, 진정성, 깊이 있는 관계</Editable>
                 </strong>
-                <Editable>
+                <Editable id="values-desc">
                   보이지 않는 곳에서도 책임을 다하고, 겉치레보다는 마음의 진심을 담아 사람을 대합니다.
                 </Editable>
               </p>
@@ -123,9 +145,9 @@ export default function Home() {
               <h3 className="text-xl font-serif text-foreground mb-3">삶의 사명</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 <strong className="text-foreground block mb-2 font-medium">
-                  <Editable>속한 자리에서 빛과 소금으로</Editable>
+                  <Editable id="mission-title">속한 자리에서 빛과 소금으로</Editable>
                 </strong>
-                <Editable>
+                <Editable id="mission-desc">
                   대단한 업적보다는 제가 머무는 가정, 직장, 공동체 안에서 선한 영향력을 흘려보내는 것입니다.
                 </Editable>
               </p>
@@ -140,9 +162,9 @@ export default function Home() {
               <h3 className="text-xl font-serif text-foreground mb-3">프로젝트</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 <strong className="text-foreground block mb-2 font-medium">
-                  <Editable>신앙과 일상의 기록</Editable>
+                  <Editable id="project-title">신앙과 일상의 기록</Editable>
                 </strong>
-                <Editable>
+                <Editable id="project-desc">
                   직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로 엮어내는 작업을 이어가고 있습니다.
                 </Editable>
               </p>
@@ -166,28 +188,22 @@ export default function Home() {
 
           <FadeIn direction="left" className="space-y-6">
             <h2 className="text-3xl font-serif text-foreground">
-              <Editable>지금, 여기에서의 삶</Editable>
+              <Editable id="life-title">지금, 여기에서의 삶</Editable>
             </h2>
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                <Editable>
-                  평일에는 평범한 직장인으로 제게 맡겨진 업무에 최선을 다합니다.
-                  치열한 회의와 끝없는 메일 속에서도 마음의 여유와 친절함을 잃지 않으려 노력합니다.
-                </Editable>
-              </p>
-              <p>
-                <Editable>
-                  주말이면 교회 공동체의 일원으로 돌아가 예배하고 교제하며 영적인 재충전의 시간을 갖습니다.
-                  서로의 삶을 나누는 시간이 제게는 가장 큰 기쁨입니다.
-                </Editable>
-              </p>
-              <p>
-                <Editable>
-                  퇴근 후의 고요한 저녁 시간. 따뜻한 차 한 잔을 곁에 두고 책을 읽거나 일기를 씁니다.
-                  세상의 속도에 휩쓸리지 않고, 나만의 보폭으로 걷기 위한 아주 작은 의식입니다.
-                </Editable>
-              </p>
+              <p><Editable id="life-p1">
+                평일에는 평범한 직장인으로 제게 맡겨진 업무에 최선을 다합니다.
+                치열한 회의와 끝없는 메일 속에서도 마음의 여유와 친절함을 잃지 않으려 노력합니다.
+              </Editable></p>
+              <p><Editable id="life-p2">
+                주말이면 교회 공동체의 일원으로 돌아가 예배하고 교제하며 영적인 재충전의 시간을 갖습니다.
+                서로의 삶을 나누는 시간이 제게는 가장 큰 기쁨입니다.
+              </Editable></p>
+              <p><Editable id="life-p3">
+                퇴근 후의 고요한 저녁 시간. 따뜻한 차 한 잔을 곁에 두고 책을 읽거나 일기를 씁니다.
+                세상의 속도에 휩쓸리지 않고, 나만의 보폭으로 걷기 위한 아주 작은 의식입니다.
+              </Editable></p>
             </div>
           </FadeIn>
         </div>
@@ -234,7 +250,7 @@ export default function Home() {
 
           <div className="pt-20">
             <p className="text-xs text-muted-foreground/60 tracking-wider">
-              © {new Date().getFullYear()} <Editable as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
+              © {new Date().getFullYear()} <Editable id="footer-name" as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
             </p>
           </div>
         </FadeIn>
