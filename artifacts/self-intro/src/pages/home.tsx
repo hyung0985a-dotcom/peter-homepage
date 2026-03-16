@@ -1,7 +1,7 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
 import { Mail, BookOpen, Compass, Target, Instagram, Link2, Feather, Pencil, Users } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function Editable({
   as: Tag = "span",
@@ -44,6 +44,128 @@ function Editable({
     >
       {children}
     </Tag>
+  );
+}
+
+function LinkInput({
+  id,
+  icon,
+  label,
+  placeholder,
+  value,
+  onChange,
+}: {
+  id: string;
+  icon: React.ReactNode;
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+        {icon}
+        {label}
+      </label>
+      <input
+        id={id}
+        type="url"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background text-foreground
+          placeholder:text-muted-foreground/40 focus:outline-none focus:ring-1 focus:ring-primary/30
+          focus:border-primary/40 transition-all duration-150"
+      />
+    </div>
+  );
+}
+
+function FooterSection() {
+  const [instaUrl, setInstaUrl] = useState(() => localStorage.getItem("link_instagram") ?? "");
+  const [webUrl, setWebUrl] = useState(() => localStorage.getItem("link_webpage") ?? "");
+
+  const save = (key: string, val: string) => localStorage.setItem(key, val);
+
+  return (
+    <Section className="pb-12 pt-24">
+      <FadeIn className="space-y-10">
+        <h2 className="text-2xl font-serif text-foreground text-center">더 많은 이야기 나누기</h2>
+
+        <div className="flex flex-col md:flex-row gap-10 items-start">
+          {/* 좌측: 링크 입력 */}
+          <div className="w-full md:w-72 shrink-0 bg-secondary/40 rounded-2xl border border-border/60 p-6 space-y-4">
+            <p className="text-xs text-muted-foreground/70 font-medium tracking-wide uppercase mb-2">링크 설정</p>
+            <LinkInput
+              id="insta-input"
+              icon={<Instagram className="w-3.5 h-3.5" />}
+              label="인스타그램 주소"
+              placeholder="https://instagram.com/yourname"
+              value={instaUrl}
+              onChange={(v) => { setInstaUrl(v); save("link_instagram", v); }}
+            />
+            <LinkInput
+              id="web-input"
+              icon={<Link2 className="w-3.5 h-3.5" />}
+              label="웹페이지 주소"
+              placeholder="https://notion.so/yourpage"
+              value={webUrl}
+              onChange={(v) => { setWebUrl(v); save("link_webpage", v); }}
+            />
+          </div>
+
+          {/* 우측: 링크 버튼 */}
+          <div className="flex-1 flex flex-wrap gap-4 items-start pt-1">
+            <a
+              href="mailto:hello@example.com"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
+            >
+              <Mail className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="font-medium">이메일</span>
+            </a>
+
+            <a
+              href="mailto:hello@example.com"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
+            >
+              <BookOpen className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="font-medium">블로그</span>
+            </a>
+
+            {instaUrl && (
+              <a
+                href={instaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
+              >
+                <Instagram className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <span className="font-medium">인스타그램</span>
+              </a>
+            )}
+
+            {webUrl && (
+              <a
+                href={webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
+              >
+                <Link2 className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <span className="font-medium">웹페이지</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="pt-10 text-center border-t border-border/40">
+          <p className="text-xs text-muted-foreground/60 tracking-wider">
+            © {new Date().getFullYear()} <Editable id="footer-name" as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
+          </p>
+        </div>
+      </FadeIn>
+    </Section>
   );
 }
 
@@ -255,51 +377,7 @@ export default function Home() {
       </Section>
 
       {/* 5. LINKS & FOOTER */}
-      <Section className="pb-12 pt-24 text-center">
-        <FadeIn className="space-y-10">
-          <h2 className="text-2xl font-serif text-foreground">더 많은 이야기 나누기</h2>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="mailto:hello@example.com"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
-            >
-              <Mail className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-medium">이메일</span>
-            </a>
-
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
-            >
-              <BookOpen className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-medium">블로그</span>
-            </a>
-
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
-            >
-              <Instagram className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-medium">인스타그램</span>
-            </a>
-
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30 transition-all duration-300 text-foreground group"
-            >
-              <Link2 className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="font-medium">노션 이력서</span>
-            </a>
-          </div>
-
-          <div className="pt-20">
-            <p className="text-xs text-muted-foreground/60 tracking-wider">
-              © {new Date().getFullYear()} <Editable id="footer-name" as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
-            </p>
-          </div>
-        </FadeIn>
-      </Section>
+      <FooterSection />
     </div>
   );
 }
