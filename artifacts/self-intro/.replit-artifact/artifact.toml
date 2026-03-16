@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "나를 소개합니다"
+version = "1.0.0"
+id = "artifacts/self-intro"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 25466
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/self-intro run dev"
+
+[services.env]
+PORT = "25466"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/self-intro", "run", "build"]
+publicDir = "artifacts/self-intro/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
