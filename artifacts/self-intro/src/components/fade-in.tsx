@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface FadeInProps {
@@ -8,35 +7,33 @@ interface FadeInProps {
   className?: string;
 }
 
+const delayClass: Record<number, string> = {
+  0: "delay-0",
+  0.1: "[animation-delay:100ms]",
+  0.2: "[animation-delay:200ms]",
+  0.3: "[animation-delay:300ms]",
+  0.4: "[animation-delay:400ms]",
+  0.5: "[animation-delay:500ms]",
+};
+
+const directionStyle: Record<string, string> = {
+  up:    "animate-[fadeSlideUp_0.65s_ease-out_both]",
+  down:  "animate-[fadeSlideDown_0.65s_ease-out_both]",
+  left:  "animate-[fadeSlideLeft_0.65s_ease-out_both]",
+  right: "animate-[fadeSlideRight_0.65s_ease-out_both]",
+  none:  "animate-[fadeIn_0.65s_ease-out_both]",
+};
+
 export function FadeIn({ children, delay = 0, direction = "up", className = "" }: FadeInProps) {
-  const directions = {
-    up: { y: 24, x: 0 },
-    down: { y: -24, x: 0 },
-    left: { x: 24, y: 0 },
-    right: { x: -24, y: 0 },
-    none: { x: 0, y: 0 },
-  };
+  const animClass = directionStyle[direction] ?? directionStyle.up;
+  const delayStyle = delay > 0 ? { animationDelay: `${delay * 1000}ms` } : undefined;
 
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        ...directions[direction],
-      }}
-      animate={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-      }}
-      transition={{
-        duration: 0.7,
-        delay: delay,
-        ease: [0.21, 0.47, 0.32, 0.98],
-      }}
-      style={{ pointerEvents: "auto" }}
-      className={className}
+    <div
+      style={delayStyle}
+      className={`${animClass} ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
