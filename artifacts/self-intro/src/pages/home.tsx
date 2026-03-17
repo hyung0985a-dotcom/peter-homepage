@@ -1,6 +1,7 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
 import { BookOpen, Compass, Target, Instagram, Link2, Feather, Pencil } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 function Editable({
@@ -44,6 +45,49 @@ function Editable({
     >
       {children}
     </Tag>
+  );
+}
+
+function Card3D({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useTransform(y, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(x, [-0.5, 0.5], [-5, 5]);
+  const springX = useSpring(rotateX, { stiffness: 200, damping: 25 });
+  const springY = useSpring(rotateY, { stiffness: 200, damping: 25 });
+  const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    x.set(nx - 0.5);
+    y.set(ny - 0.5);
+    setGlow({ x: nx * 100, y: ny * 100, opacity: 1 });
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+    setGlow(g => ({ ...g, opacity: 0 }));
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ rotateX: springX, rotateY: springY, transformPerspective: 900 }}
+      className={`card-3d relative ${className}`}
+    >
+      <div
+        className="absolute inset-0 rounded-2xl pointer-events-none z-10 transition-opacity duration-300"
+        style={{
+          opacity: glow.opacity,
+          background: `radial-gradient(circle at ${glow.x}% ${glow.y}%, rgba(180,130,80,0.10) 0%, transparent 65%)`,
+        }}
+      />
+      {children}
+    </motion.div>
   );
 }
 
@@ -143,6 +187,10 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <Section className="min-h-[90vh] pt-32 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background to-secondary/30 -z-10" />
+        {/* Ambient orbs */}
+        <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-primary/5 blur-3xl -z-10 animate-[pulse_8s_ease-in-out_infinite]" />
+        <div className="absolute bottom-1/3 right-1/4 w-56 h-56 rounded-full bg-amber-200/20 blur-3xl -z-10 animate-[pulse_11s_ease-in-out_infinite_1s]" />
+        <div className="absolute top-1/2 right-1/3 w-40 h-40 rounded-full bg-stone-200/30 blur-2xl -z-10 animate-[pulse_9s_ease-in-out_infinite_2s]" />
 
         <FadeIn delay={0.1} direction="up" className="flex flex-col items-center text-center space-y-8">
           <div className="inline-flex items-center rounded-full px-4 py-1.5 bg-secondary/80 text-muted-foreground text-sm font-medium border border-border/50 shadow-sm mb-4">
@@ -206,38 +254,42 @@ export default function Home() {
 
         {/* 가치관 · 사명 — 2열 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto w-full mb-8">
-          <FadeIn delay={0.1} className="group">
-            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
-                <Compass className="w-6 h-6 text-primary" />
+          <FadeIn delay={0.1}>
+            <Card3D className="h-full">
+              <div className="bg-card p-8 rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-shadow duration-500 h-full flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 transition-all duration-300 hover:scale-110 hover:bg-primary/10">
+                  <Compass className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-serif text-foreground mb-3">가치관</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  <strong className="text-foreground block mb-2 font-medium">
+                    <Editable id="values-title">성실함, 진정성, 깊이 있는 관계</Editable>
+                  </strong>
+                  <Editable id="values-desc">
+                    보이지 않는 곳에서도 책임을 다하고, 겉치레보다는 마음의 진심을 담아 사람을 대합니다.
+                  </Editable>
+                </p>
               </div>
-              <h3 className="text-xl font-serif text-foreground mb-3">가치관</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">
-                  <Editable id="values-title">성실함, 진정성, 깊이 있는 관계</Editable>
-                </strong>
-                <Editable id="values-desc">
-                  보이지 않는 곳에서도 책임을 다하고, 겉치레보다는 마음의 진심을 담아 사람을 대합니다.
-                </Editable>
-              </p>
-            </div>
+            </Card3D>
           </FadeIn>
 
-          <FadeIn delay={0.2} className="group">
-            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
-                <Target className="w-6 h-6 text-primary" />
+          <FadeIn delay={0.2}>
+            <Card3D className="h-full">
+              <div className="bg-card p-8 rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-shadow duration-500 h-full flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 transition-all duration-300 hover:scale-110 hover:bg-primary/10">
+                  <Target className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-serif text-foreground mb-3">삶의 사명</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  <strong className="text-foreground block mb-2 font-medium">
+                    <Editable id="mission-title">속한 자리에서 빛과 소금으로</Editable>
+                  </strong>
+                  <Editable id="mission-desc">
+                    대단한 업적보다는 제가 머무는 가정, 직장, 공동체 안에서 선한 영향력을 흘려보내는 것입니다.
+                  </Editable>
+                </p>
               </div>
-              <h3 className="text-xl font-serif text-foreground mb-3">삶의 사명</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">
-                  <Editable id="mission-title">속한 자리에서 빛과 소금으로</Editable>
-                </strong>
-                <Editable id="mission-desc">
-                  대단한 업적보다는 제가 머무는 가정, 직장, 공동체 안에서 선한 영향력을 흘려보내는 것입니다.
-                </Editable>
-              </p>
-            </div>
+            </Card3D>
           </FadeIn>
         </div>
 
@@ -250,38 +302,42 @@ export default function Home() {
 
         {/* 프로젝트 — 2열 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4 max-w-2xl mx-auto w-full">
-          <FadeIn delay={0.1} className="group">
-            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
-                <BookOpen className="w-6 h-6 text-primary" />
+          <FadeIn delay={0.1}>
+            <Card3D className="h-full">
+              <div className="bg-card p-8 rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-shadow duration-500 h-full flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 transition-all duration-300 hover:scale-110 hover:bg-primary/10">
+                  <BookOpen className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 1</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  <strong className="text-foreground block mb-2 font-medium">
+                    <Editable id="project-title">신앙과 일상의 기록</Editable>
+                  </strong>
+                  <Editable id="project-desc">
+                    직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로 엮어내는 작업을 이어가고 있습니다.
+                  </Editable>
+                </p>
               </div>
-              <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 1</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">
-                  <Editable id="project-title">신앙과 일상의 기록</Editable>
-                </strong>
-                <Editable id="project-desc">
-                  직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로 엮어내는 작업을 이어가고 있습니다.
-                </Editable>
-              </p>
-            </div>
+            </Card3D>
           </FadeIn>
 
-          <FadeIn delay={0.2} className="group">
-            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center text-center">
-              <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/10 transition-all duration-300">
-                <Pencil className="w-6 h-6 text-primary" />
+          <FadeIn delay={0.2}>
+            <Card3D className="h-full">
+              <div className="bg-card p-8 rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-shadow duration-500 h-full flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mb-6 transition-all duration-300 hover:scale-110 hover:bg-primary/10">
+                  <Pencil className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 2</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  <strong className="text-foreground block mb-2 font-medium">
+                    <Editable id="project2-title">프로젝트 제목을 입력하세요</Editable>
+                  </strong>
+                  <Editable id="project2-desc">
+                    이 프로젝트에 대한 간단한 설명을 적어주세요. 어떤 동기로 시작했는지, 무엇을 만들고 싶은지 담아보세요.
+                  </Editable>
+                </p>
               </div>
-              <h3 className="text-xl font-serif text-foreground mb-3">프로젝트 2</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                <strong className="text-foreground block mb-2 font-medium">
-                  <Editable id="project2-title">프로젝트 제목을 입력하세요</Editable>
-                </strong>
-                <Editable id="project2-desc">
-                  이 프로젝트에 대한 간단한 설명을 적어주세요. 어떤 동기로 시작했는지, 무엇을 만들고 싶은지 담아보세요.
-                </Editable>
-              </p>
-            </div>
+            </Card3D>
           </FadeIn>
 
         </div>
