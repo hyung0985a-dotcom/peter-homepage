@@ -323,6 +323,39 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* 4-2. CURRENT LIFE 2 */}
+      <Section>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <FadeIn direction="right" className="space-y-6">
+            <h2 className="text-3xl font-serif text-foreground">
+              <Editable id="life2-title">제목을 입력하세요</Editable>
+            </h2>
+
+            <div className="space-y-4 text-muted-foreground leading-relaxed">
+              <p><Editable id="life2-p1">
+                첫 번째 단락을 입력하세요.
+              </Editable></p>
+              <p><Editable id="life2-p2">
+                두 번째 단락을 입력하세요.
+              </Editable></p>
+              <p><Editable id="life2-p3">
+                세 번째 단락을 입력하세요.
+              </Editable></p>
+            </div>
+          </FadeIn>
+
+          <FadeIn direction="left">
+            <div className="relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border border-border bg-white">
+              <img
+                src="/photo.jpg"
+                alt="두 번째 사진"
+                className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 grayscale-[20%] sepia-[10%]"
+              />
+            </div>
+          </FadeIn>
+        </div>
+      </Section>
+
       {/* 5. LINKS & FOOTER */}
       <FooterSection />
     </div>
