@@ -403,7 +403,7 @@ export default function Home() {
           <FadeIn direction="left">
             <div className="relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border border-border bg-white">
               <img
-                src="/photo.jpg"
+                src="/photo2.jpg"
                 alt="두 번째 사진"
                 className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500 grayscale-[20%] sepia-[10%]"
               />
