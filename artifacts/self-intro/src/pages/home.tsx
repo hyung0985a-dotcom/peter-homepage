@@ -92,7 +92,7 @@ function FooterSection() {
   return (
     <Section className="pb-12 pt-24">
       <FadeIn className="space-y-10">
-        <h2 className="text-2xl font-serif text-foreground text-center">더 많은 이야기 나누기</h2>
+        <h2 className="text-2xl font-serif text-foreground text-center">Link</h2>
 
         <div className="max-w-sm mx-auto w-full bg-secondary/40 rounded-2xl border border-border/60 p-6 space-y-4">
           <p className="text-xs text-muted-foreground/70 font-medium tracking-wide uppercase mb-2">링크 설정</p>
