@@ -107,39 +107,36 @@ function FooterSection() {
   const links = [
     {
       href: blogUrl,
-      icon: <BookOpen className="w-12 h-12" strokeWidth={1.2} />,
+      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
       label: "Blog",
-      iconColor: "text-emerald-600",
-      bg: "bg-gradient-to-br from-emerald-50 to-green-100/80",
-      border: "border-emerald-200/80",
-      hoverBorder: "hover:border-emerald-400",
-      hoverBg: "hover:from-emerald-100 hover:to-green-200/80",
-      hoverShadow: "hover:shadow-emerald-200/50",
-      labelColor: "text-emerald-700",
+      iconColor: "text-emerald-400",
+      labelColor: "text-emerald-500/80",
+      glassBg: "rgba(236,253,245,0.45)",
+      glassBorder: "rgba(167,243,208,0.45)",
+      glassGlow: "rgba(16,185,129,0.10)",
+      hoverGlow: "rgba(16,185,129,0.18)",
     },
     {
       href: instaUrl,
-      icon: <Instagram className="w-12 h-12" strokeWidth={1.2} />,
+      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
       label: "Instagram",
-      iconColor: "text-pink-500",
-      bg: "bg-gradient-to-br from-pink-50 to-rose-100/80",
-      border: "border-pink-200/80",
-      hoverBorder: "hover:border-pink-400",
-      hoverBg: "hover:from-pink-100 hover:to-rose-200/80",
-      hoverShadow: "hover:shadow-pink-200/50",
-      labelColor: "text-pink-600",
+      iconColor: "text-pink-400",
+      labelColor: "text-pink-400/80",
+      glassBg: "rgba(253,242,248,0.45)",
+      glassBorder: "rgba(251,207,232,0.50)",
+      glassGlow: "rgba(236,72,153,0.08)",
+      hoverGlow: "rgba(236,72,153,0.16)",
     },
     {
       href: webUrl,
-      icon: <Globe className="w-12 h-12" strokeWidth={1.2} />,
+      icon: <Globe className="w-12 h-12" strokeWidth={1.1} />,
       label: "Christian web",
-      iconColor: "text-sky-500",
-      bg: "bg-gradient-to-br from-sky-50 to-cyan-100/80",
-      border: "border-sky-200/80",
-      hoverBorder: "hover:border-sky-400",
-      hoverBg: "hover:from-sky-100 hover:to-cyan-200/80",
-      hoverShadow: "hover:shadow-sky-200/50",
-      labelColor: "text-sky-600",
+      iconColor: "text-sky-400",
+      labelColor: "text-sky-400/80",
+      glassBg: "rgba(240,249,255,0.45)",
+      glassBorder: "rgba(186,230,253,0.50)",
+      glassGlow: "rgba(14,165,233,0.08)",
+      hoverGlow: "rgba(14,165,233,0.16)",
     },
   ];
 
@@ -156,7 +153,7 @@ function FooterSection() {
         </div>
 
         <div className="flex items-center justify-around w-full gap-6 mb-16">
-          {links.map(({ href, icon, label, iconColor, bg, border, hoverBorder, hoverBg, hoverShadow, labelColor }) =>
+          {links.map(({ href, icon, label, iconColor, labelColor, glassBg, glassBorder, glassGlow, hoverGlow }) =>
             href ? (
               <a
                 key={label}
@@ -166,7 +163,22 @@ function FooterSection() {
                 aria-label={label}
                 className="group flex flex-col items-center gap-5 flex-1"
               >
-                <div className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl border ${border} ${bg} ${iconColor} ${hoverBorder} ${hoverBg} transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl ${hoverShadow}`}>
+                <div
+                  className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl ${iconColor} transition-all duration-400 group-hover:scale-105`}
+                  style={{
+                    background: glassBg,
+                    border: `1px solid ${glassBorder}`,
+                    backdropFilter: "blur(16px)",
+                    WebkitBackdropFilter: "blur(16px)",
+                    boxShadow: `0 8px 32px ${glassGlow}, inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.15)`,
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = `0 12px 40px ${hoverGlow}, inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(255,255,255,0.20)`;
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = `0 8px 32px ${glassGlow}, inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.15)`;
+                  }}
+                >
                   {icon}
                 </div>
                 <span className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor} transition-colors duration-200`}>
@@ -174,11 +186,19 @@ function FooterSection() {
                 </span>
               </a>
             ) : (
-              <div key={label} className="flex flex-col items-center gap-5 flex-1">
-                <div className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl border ${border} ${bg} ${iconColor} opacity-25`}>
+              <div key={label} className="flex flex-col items-center gap-5 flex-1 opacity-20">
+                <div
+                  className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl ${iconColor}`}
+                  style={{
+                    background: glassBg,
+                    border: `1px solid ${glassBorder}`,
+                    backdropFilter: "blur(16px)",
+                    WebkitBackdropFilter: "blur(16px)",
+                  }}
+                >
                   {icon}
                 </div>
-                <span className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor} opacity-25`}>
+                <span className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor}`}>
                   {label}
                 </span>
               </div>
