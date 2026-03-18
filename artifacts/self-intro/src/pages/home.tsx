@@ -102,8 +102,6 @@ function OrnamentDivider({ symbol = "✦" }: { symbol?: string }) {
 function FlowerImageSlot({ id }: { id: string }) {
   const storageKey = `flower-img-${id}`;
   const [imgSrc, setImgSrc] = useState<string>(() => localStorage.getItem(storageKey) ?? "");
-  const inputRef = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     // Clean up old wrongly-named keys to free localStorage space
     const oldKey = `flower-img-flower-img-${id}`;
@@ -146,9 +144,8 @@ function FlowerImageSlot({ id }: { id: string }) {
 
   return (
     <div className="flex-1 flex flex-col items-center gap-3 max-w-[220px]">
-      <button
-        onClick={() => inputRef.current?.click()}
-        className="w-full aspect-square rounded-3xl overflow-hidden relative group transition-all duration-500 hover:scale-[1.03]"
+      <label
+        className="w-full aspect-square rounded-3xl overflow-hidden relative group transition-all duration-500 hover:scale-[1.03] cursor-pointer block"
         style={{
           background: imgSrc
             ? "transparent"
@@ -160,6 +157,7 @@ function FlowerImageSlot({ id }: { id: string }) {
         }}
         aria-label="이미지 추가"
       >
+        <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
         {imgSrc ? (
           <>
             <img src={imgSrc} alt="flower slot" className="w-full h-full object-cover" />
@@ -183,8 +181,7 @@ function FlowerImageSlot({ id }: { id: string }) {
             <span className="text-[10px] text-pink-300/70 font-light tracking-widest">이미지 추가</span>
           </div>
         )}
-      </button>
-      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
+      </label>
     </div>
   );
 }
