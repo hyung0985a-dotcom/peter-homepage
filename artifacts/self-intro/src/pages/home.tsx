@@ -100,12 +100,11 @@ function OrnamentDivider({ symbol = "✦" }: { symbol?: string }) {
 }
 
 function FooterSection() {
-  const blogUrl = localStorage.getItem("link_blog") ?? "";
   const webUrl = localStorage.getItem("link_webpage") ?? "";
 
   const links = [
     {
-      href: blogUrl,
+      href: "https://www.instagram.com/jesus_agapaehouse?igsh=dnZzZnV5NnZqdHkx&utm_source=qr",
       icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
       label: "agapehouse",
       iconColor: "text-orange-400",
