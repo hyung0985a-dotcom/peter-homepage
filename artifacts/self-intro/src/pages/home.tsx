@@ -200,7 +200,7 @@ function FooterSection() {
           <OrnamentDivider symbol="✦" />
         </div>
 
-        <div className="flex items-center justify-around w-full gap-6 mb-16">
+        <div className="flex items-center justify-center w-full gap-2 md:gap-6 mb-16 flex-wrap">
           {links.map(
             ({
               href,
@@ -220,10 +220,10 @@ function FooterSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="group flex flex-col items-center gap-5 flex-1"
+                  className="group flex flex-col items-center gap-2 md:gap-5 flex-shrink-0"
                 >
                   <div
-                    className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl ${iconColor} transition-all duration-400 group-hover:scale-105`}
+                    className={`w-20 h-20 md:w-32 md:h-32 lg:w-44 lg:h-44 flex items-center justify-center rounded-3xl ${iconColor} transition-all duration-400 group-hover:scale-105`}
                     style={{
                       background: glassBg,
                       border: `1px solid ${glassBorder}`,
@@ -251,10 +251,10 @@ function FooterSection() {
               ) : (
                 <div
                   key={label}
-                  className="flex flex-col items-center gap-5 flex-1 opacity-20"
+                  className="flex flex-col items-center gap-2 md:gap-5 flex-shrink-0 opacity-20"
                 >
                   <div
-                    className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl ${iconColor}`}
+                    className={`w-20 h-20 md:w-32 md:h-32 lg:w-44 lg:h-44 flex items-center justify-center rounded-3xl ${iconColor}`}
                     style={{
                       background: glassBg,
                       border: `1px solid ${glassBorder}`,
