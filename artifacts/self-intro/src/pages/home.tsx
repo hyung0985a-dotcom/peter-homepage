@@ -287,7 +287,11 @@ export default function Home() {
             <div className="flex flex-col gap-2 shrink-0 self-center">
               {/* Gold cross — Main */}
               <div className="flex flex-col items-center gap-1">
-                <div
+                <a
+                  href="https://bible-quiz-battle--hyung0985.replit.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Main"
                   className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
                   style={{
                     background: "linear-gradient(135deg, rgba(255,248,220,0.60) 0%, rgba(255,215,0,0.20) 50%, rgba(255,248,220,0.50) 100%)",
@@ -319,7 +323,7 @@ export default function Home() {
                     <rect x="14" y="3" width="8" height="30" rx="2.5" fill="url(#crossGoldHero)" filter="url(#crossGlowHero)" />
                     <rect x="3" y="11" width="30" height="8" rx="2.5" fill="url(#crossGoldHero)" filter="url(#crossGlowHero)" />
                   </svg>
-                </div>
+                </a>
                 <span
                   className="text-[8px] font-light tracking-[0.25em] uppercase leading-none"
                   style={{
