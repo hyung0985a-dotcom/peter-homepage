@@ -101,7 +101,6 @@ function OrnamentDivider({ symbol = "✦" }: { symbol?: string }) {
 
 function FooterSection() {
   const blogUrl = localStorage.getItem("link_blog") ?? "";
-  const instaUrl = localStorage.getItem("link_instagram") || "https://www.instagram.com/black_vegetable_company?igsh=eWw2MDdxdXZ0ZGU1&utm_source=qr";
   const webUrl = localStorage.getItem("link_webpage") ?? "";
 
   const links = [
@@ -117,7 +116,7 @@ function FooterSection() {
       hoverGlow: "rgba(251,146,60,0.18)",
     },
     {
-      href: instaUrl,
+      href: "https://www.instagram.com/black_vegetable_company?igsh=eWw2MDdxdXZ0ZGU1&utm_source=qr",
       icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
       label: "black vegetable",
       iconColor: "text-stone-700",
