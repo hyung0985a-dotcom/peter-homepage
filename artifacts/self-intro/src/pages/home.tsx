@@ -175,9 +175,9 @@ function FooterSection() {
       hoverGlow: "rgba(68,64,60,0.14)",
     },
     {
-      href: webUrl,
+      href: "https://blog.naver.com/hyung0985",
       icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
-      label: "store",
+      label: "comming soon",
       iconColor: "text-violet-400",
       labelColor: "text-violet-400/80",
       glassBg: "rgba(245,243,255,0.45)",
@@ -592,13 +592,11 @@ export default function Home() {
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed font-light">
                   <strong className="text-foreground/80 block mb-2 font-medium text-sm">
-                    <Editable id="mission-title">
-                      속한 자리에서 빛과 소금으로
-                    </Editable>
+                    <Editable id="mission-title">위로하는 삶</Editable>
                   </strong>
                   <Editable id="mission-desc">
-                    대단한 업적보다는 제가 머무는 가정, 직장, 공동체 안에서 선한
-                    영향력을 흘려보내는 것입니다.
+                    제가 가진 표정, 행동, 말투, 실력 등을 동원해 평범한 일상
+                    속에서 타인에게 위로를 전하고 싶습니다.
                   </Editable>
                 </p>
               </div>
@@ -628,11 +626,13 @@ export default function Home() {
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed font-light">
                   <strong className="text-foreground/80 block mb-2 font-medium text-sm">
-                    <Editable id="project-title">신앙과 일상의 기록</Editable>
+                    <Editable id="project-title">
+                      새가족 복음 굿즈 제작
+                    </Editable>
                   </strong>
                   <Editable id="project-desc">
-                    직장 생활 속에서 경험하는 신앙적 고민과 깨달음을 글로
-                    엮어내는 작업을 이어가고 있습니다.
+                    새가족들이 교회 안에서 따뜻하게 환영받고 예수님을 알아갈 수
+                    있도록 새가족용 굿즈 컨텐츠를 준비하고 있습니다.
                   </Editable>
                 </p>
               </div>
@@ -651,13 +651,10 @@ export default function Home() {
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed font-light">
                   <strong className="text-foreground/80 block mb-2 font-medium text-sm">
-                    <Editable id="project2-title">
-                      프로젝트 제목을 입력하세요
-                    </Editable>
+                    <Editable id="project2-title">기독교 서비스</Editable>
                   </strong>
                   <Editable id="project2-desc">
-                    이 프로젝트에 대한 간단한 설명을 적어주세요. 어떤 동기로
-                    시작했는지, 무엇을 만들고 싶은지 담아보세요.
+                    기독교인들을 위한 개성있는 웹서비스를 제작하고 싶습니다.
                   </Editable>
                 </p>
               </div>
@@ -687,7 +684,9 @@ export default function Home() {
                 Daily Life
               </p>
               <h2 className="text-3xl font-serif text-foreground">
-                <Editable id="life-title">지금, 여기에서의 삶</Editable>
+                <Editable id="life-title">
+                  새가족들에게 복음을 어떻게 전할 수 있을지 고민합니다.
+                </Editable>
               </h2>
             </div>
 
@@ -696,23 +695,26 @@ export default function Home() {
             <div className="space-y-5 text-muted-foreground leading-[1.95] font-light text-sm md:text-base">
               <p>
                 <Editable id="life-p1">
-                  평일에는 평범한 직장인으로 제게 맡겨진 업무에 최선을 다합니다.
-                  치열한 회의와 끝없는 메일 속에서도 마음의 여유와 친절함을 잃지
-                  않으려 노력합니다.
+                  교회 청년부에서 5년간 새가족팀을 섬기면서 상처입은 이들,
+                  교회를 떠난 이들, 정착하지 못하는 이들 등등 다양한
+                  새가족(+가나안 성도)들을 만났습니다.
                 </Editable>
               </p>
               <p>
                 <Editable id="life-p2">
-                  주말이면 교회 공동체의 일원으로 돌아가 예배하고 교제하며
-                  영적인 재충전의 시간을 갖습니다. 서로의 삶을 나누는 시간이
-                  제게는 가장 큰 기쁨입니다.
+                  이 시간동안 제가 한 가지 깨달은 것은 새가족들에게 교회의
+                  문턱이 꽤나 높다는 것입니다. 우리가 생각하는 것보다
+                  교회(우리)는 새가족들에게 친절하지 않을지도 모릅니다.
                 </Editable>
               </p>
               <p>
                 <Editable id="life-p3">
-                  퇴근 후의 고요한 저녁 시간. 따뜻한 차 한 잔을 곁에 두고 책을
-                  읽거나 일기를 씁니다. 세상의 속도에 휩쓸리지 않고, 나만의
-                  보폭으로 걷기 위한 아주 작은 의식입니다.
+                  저는 평범한 일반 성도에 불과하지만, 제 마음 속 깊은 곳에
+                  기도제목이 있습니다. 한국 교회들이 새가족들의 영혼을 진심으로
+                  환영해주기를, 새가족들이 예수님을 인격적으로 모셔드릴 수
+                  있도록 성도들이 그들을 따뜻하게 안내해주기를 기도합니다. 이와
+                  관련된 문제를 진단하고, 솔루션을 찾아가는 것이 제 인생의
+                  숙제입니다.
                 </Editable>
               </p>
             </div>
@@ -727,7 +729,9 @@ export default function Home() {
           <FadeIn direction="right" className="space-y-7">
             <div className="space-y-2">
               <h2 className="text-3xl font-serif text-foreground">
-                <Editable id="life2-title">제목을 입력하세요</Editable>
+                <Editable id="life2-title">
+                  직장에서 그리스도인답게 살아가고 싶습니다.
+                </Editable>
               </h2>
             </div>
 
@@ -735,13 +739,26 @@ export default function Home() {
 
             <div className="space-y-5 text-muted-foreground leading-[1.95] font-light text-sm md:text-base">
               <p>
-                <Editable id="life2-p1">첫 번째 단락을 입력하세요.</Editable>
+                <Editable id="life2-p1">
+                  "직장 영적 전쟁터이다."라는 말을 사회에 나와보니 뼈저리게
+                  실감하게 됩니다.
+                </Editable>
               </p>
               <p>
-                <Editable id="life2-p2">두 번째 단락을 입력하세요.</Editable>
+                <Editable id="life2-p2">
+                  교회에서 수없이 리더역할을 맡아왔고, 대학생 시절
+                  선교단체(JOY)에서 말씀 안에서 성장해왔다고 생각했지만,
+                  직장에서 그리스도인으로 살아가는 일은 여전히 어렵기만 합니다.
+                </Editable>
               </p>
               <p>
-                <Editable id="life2-p3">세 번째 단락을 입력하세요.</Editable>
+                <Editable id="life2-p3">
+                  영적 침체, 게으름, 무관심 etc. 나도 모르는 사이에 영적
+                  민감성은 둔해지고, 하나님 나라의 가치관이 종종 세상의 가치에
+                  잡아먹히기도 합니다. 그럼에도 불구하고 매일 다시 일어나
+                  예수님을 붙잡고 그리스도인답게 살아내가는 것이 일상의
+                  소원입니다.
+                </Editable>
               </p>
             </div>
           </FadeIn>
