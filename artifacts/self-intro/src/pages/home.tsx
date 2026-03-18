@@ -235,6 +235,33 @@ export default function Home() {
         <div className="absolute bottom-1/3 right-1/4 w-56 h-56 rounded-full bg-amber-200/20 blur-3xl -z-10 animate-[pulse_11s_ease-in-out_infinite_1s]" />
         <div className="absolute top-1/2 right-1/3 w-40 h-40 rounded-full bg-stone-200/30 blur-2xl -z-10 animate-[pulse_9s_ease-in-out_infinite_2s]" />
 
+        {/* Decorative Cross — right */}
+        <div className="absolute right-6 md:right-20 top-[38%] -translate-y-1/2 pointer-events-none select-none text-foreground" style={{ opacity: 0.07 }}>
+          <svg width="90" height="130" viewBox="0 0 90 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="37" y="0" width="16" height="130" rx="5" fill="currentColor" />
+            <rect x="0" y="36" width="90" height="16" rx="5" fill="currentColor" />
+          </svg>
+        </div>
+
+        {/* Decorative Angel — left */}
+        <div className="absolute left-6 md:left-20 top-[38%] -translate-y-1/2 pointer-events-none select-none text-foreground" style={{ opacity: 0.07 }}>
+          <svg width="110" height="150" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Halo */}
+            <ellipse cx="55" cy="10" rx="20" ry="5" stroke="currentColor" strokeWidth="3" fill="none" />
+            {/* Head */}
+            <circle cx="55" cy="28" r="14" fill="currentColor" />
+            {/* Body / robe */}
+            <path d="M35 55 Q55 48 75 55 L82 148 Q55 155 28 148 Z" fill="currentColor" />
+            {/* Left wing */}
+            <path d="M35 65 Q8 42 2 72 Q-2 100 30 92 Z" fill="currentColor" />
+            {/* Right wing */}
+            <path d="M75 65 Q102 42 108 72 Q112 100 80 92 Z" fill="currentColor" />
+            {/* Arms */}
+            <path d="M35 75 Q20 85 18 95" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none" />
+            <path d="M75 75 Q90 85 92 95" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none" />
+          </svg>
+        </div>
+
         <FadeIn delay={0.1} direction="up" className="flex flex-col items-center text-center space-y-8">
           <div className="inline-flex items-center rounded-full px-4 py-1.5 bg-secondary/80 text-muted-foreground text-sm font-medium border border-border/50 shadow-sm mb-4">
             <Editable id="hero-badge">기독교인이자 직장인으로 살아가는 사람</Editable>
