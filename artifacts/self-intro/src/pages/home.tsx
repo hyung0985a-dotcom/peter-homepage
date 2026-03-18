@@ -237,8 +237,8 @@ function FooterSection() {
 }
 
 export default function Home() {
-  const blogUrl = localStorage.getItem("link_blog") ?? "";
-  const instaUrl = localStorage.getItem("link_instagram") || "https://www.instagram.com/black_vegetable_company?igsh=eWw2MDdxdXZ0ZGU1&utm_source=qr";
+  const blogUrl = "https://blog.naver.com/hyung0985";
+  const instaUrl = "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr";
 
   return (
     <div className="flex flex-col min-h-screen">
