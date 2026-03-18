@@ -246,7 +246,7 @@ export default function Home() {
 
           <div className="h-12 w-[1px] bg-border my-6"></div>
 
-          <div className="flex items-center gap-5 text-left self-start">
+          <div className="flex items-center gap-5 text-left">
             <img
               src="/photo.jpg"
               alt="프로필"
