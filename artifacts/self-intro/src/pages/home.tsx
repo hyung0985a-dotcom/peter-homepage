@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
-import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil, Link } from "lucide-react";
+import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil, Link, Flower2 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -595,6 +595,51 @@ export default function Home() {
 
       {/* 5. LINKS & FOOTER */}
       <FooterSection />
+
+      {/* 6. COMING SOON */}
+      <Section className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center">
+        {/* Soft pink background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-rose-50/60 via-pink-50/40 to-fuchsia-50/30 -z-10" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-pink-200/25 blur-[100px] -z-10 animate-[glowPulse_12s_ease-in-out_infinite]" />
+        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-rose-200/20 blur-[80px] -z-10 animate-[glowPulse_9s_ease-in-out_infinite_2s]" />
+
+        <FadeIn className="flex flex-col items-center text-center space-y-12 w-full max-w-xl mx-auto px-6">
+
+          {/* Coming Soon header */}
+          <div className="space-y-3">
+            <p className="text-xs tracking-[0.5em] uppercase text-pink-400/70 font-light">— Coming Soon —</p>
+            <div className="flex items-center gap-4">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-pink-300/40" />
+              <span className="text-pink-300/50 text-sm">✦</span>
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-pink-300/40" />
+            </div>
+          </div>
+
+          {/* Flower icon card */}
+          <div className="flex flex-col items-center gap-5">
+            <div
+              className="w-44 h-44 md:w-56 md:h-56 flex items-center justify-center rounded-3xl text-pink-400 transition-all duration-500 hover:scale-105"
+              style={{
+                background: "linear-gradient(135deg, rgba(255,240,246,0.65) 0%, rgba(252,231,243,0.45) 50%, rgba(255,240,246,0.60) 100%)",
+                border: "1px solid rgba(251,182,206,0.55)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                boxShadow: "0 0 40px rgba(244,114,182,0.12), 0 8px 32px rgba(236,72,153,0.08), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(251,182,206,0.20)",
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 60px rgba(244,114,182,0.22), 0 12px 40px rgba(236,72,153,0.14), inset 0 1px 0 rgba(255,255,255,0.80), inset 0 -1px 0 rgba(251,182,206,0.30)";
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(244,114,182,0.12), 0 8px 32px rgba(236,72,153,0.08), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(251,182,206,0.20)";
+              }}
+            >
+              <Flower2 className="w-20 h-20 md:w-24 md:h-24" strokeWidth={1.0} />
+            </div>
+            <span className="text-xs font-medium tracking-[0.3em] uppercase text-pink-400/80">Flower</span>
+          </div>
+
+        </FadeIn>
+      </Section>
     </div>
   );
 }
