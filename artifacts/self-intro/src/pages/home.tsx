@@ -203,16 +203,23 @@ export default function Home() {
 
           <div className="h-12 w-[1px] bg-border my-6"></div>
 
-          <div className="space-y-4">
-            <h2 className="text-2xl font-serif font-medium text-foreground">
-              <Editable id="hero-name">홍길동</Editable>
-            </h2>
-            <p className="text-muted-foreground max-w-lg mx-auto text-base md:text-lg leading-relaxed">
-              <Editable id="hero-bio">
-                하루하루를 성실하게 살아가며, 신앙과 일상을 연결하려는 평범한 직장인입니다.
-                요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
-              </Editable>
-            </p>
+          <div className="flex items-center gap-4 text-left w-full max-w-lg">
+            <img
+              src="/photo.jpg"
+              alt="프로필"
+              className="w-14 h-14 rounded-full object-cover border-2 border-border shadow-sm shrink-0"
+            />
+            <div className="space-y-1">
+              <h2 className="text-2xl font-serif font-medium text-foreground">
+                <Editable id="hero-name">홍길동</Editable>
+              </h2>
+              <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                <Editable id="hero-bio">
+                  하루하루를 성실하게 살아가며, 신앙과 일상을 연결하려는 평범한 직장인입니다.
+                  요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
+                </Editable>
+              </p>
+            </div>
           </div>
         </FadeIn>
       </Section>
