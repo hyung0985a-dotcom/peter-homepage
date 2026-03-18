@@ -66,83 +66,83 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LIGHT MODE — Warm Minimal Palette */
+/* LIGHT MODE — Warm Spiritual Palette */
 :root {
-  --button-outline: rgba(0,0,0, .08);
-  --badge-outline: rgba(0,0,0, .04);
+  --button-outline: rgba(0,0,0, .06);
+  --badge-outline: rgba(0,0,0, .03);
   --opaque-button-border-intensity: -6;
 
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .06);
+  --elevate-1: rgba(0,0,0, .025);
+  --elevate-2: rgba(0,0,0, .05);
 
-  /* White background */
-  --background: 0 0% 99%;
-  --foreground: 20 10% 15%;
+  /* Warm ivory background — like morning parchment */
+  --background: 42 55% 98%;
+  --foreground: 30 28% 16%;
 
-  /* Subtle warm gray border */
-  --border: 30 12% 88%;
+  /* Soft gold-tinted border */
+  --border: 40 22% 88%;
 
-  /* Card: slightly warm white */
-  --card: 30 20% 98%;
-  --card-foreground: 20 10% 15%;
-  --card-border: 30 12% 90%;
+  /* Card: luminous warm white */
+  --card: 42 60% 99%;
+  --card-foreground: 30 28% 16%;
+  --card-border: 40 22% 90%;
 
   /* Sidebar */
-  --sidebar: 30 20% 97%;
-  --sidebar-foreground: 20 10% 20%;
-  --sidebar-border: 30 12% 88%;
-  --sidebar-primary: 25 60% 45%;
+  --sidebar: 42 40% 97%;
+  --sidebar-foreground: 30 20% 20%;
+  --sidebar-border: 40 22% 88%;
+  --sidebar-primary: 40 62% 46%;
   --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 30 20% 94%;
-  --sidebar-accent-foreground: 20 10% 20%;
-  --sidebar-ring: 25 60% 45%;
+  --sidebar-accent: 40 30% 94%;
+  --sidebar-accent-foreground: 30 20% 20%;
+  --sidebar-ring: 40 62% 46%;
 
   /* Popover */
-  --popover: 0 0% 100%;
-  --popover-foreground: 20 10% 15%;
-  --popover-border: 30 12% 88%;
+  --popover: 42 60% 99%;
+  --popover-foreground: 30 28% 16%;
+  --popover-border: 40 22% 88%;
 
-  /* Primary: warm earthy brown/amber */
-  --primary: 25 55% 42%;
+  /* Primary: warm gold — candlelight */
+  --primary: 40 62% 46%;
   --primary-foreground: 0 0% 98%;
 
-  /* Secondary: very soft warm gray */
-  --secondary: 30 15% 94%;
-  --secondary-foreground: 20 10% 30%;
+  /* Secondary: pearl cream */
+  --secondary: 42 35% 95%;
+  --secondary-foreground: 30 18% 30%;
 
   /* Muted */
-  --muted: 30 12% 96%;
-  --muted-foreground: 20 8% 48%;
+  --muted: 42 28% 96%;
+  --muted-foreground: 30 12% 48%;
 
-  /* Accent: soft warm beige */
-  --accent: 35 25% 92%;
-  --accent-foreground: 20 10% 20%;
+  /* Accent: soft sky/pearl */
+  --accent: 200 30% 94%;
+  --accent-foreground: 200 25% 25%;
 
   /* Destructive */
-  --destructive: 0 72% 51%;
+  --destructive: 0 65% 52%;
   --destructive-foreground: 0 0% 98%;
 
-  --input: 30 12% 88%;
-  --ring: 25 55% 42%;
+  --input: 40 22% 88%;
+  --ring: 40 62% 46%;
 
-  --chart-1: 25 55% 42%;
-  --chart-2: 35 50% 55%;
-  --chart-3: 200 40% 55%;
-  --chart-4: 150 35% 50%;
-  --chart-5: 280 30% 55%;
+  --chart-1: 40 62% 46%;
+  --chart-2: 195 45% 52%;
+  --chart-3: 150 38% 48%;
+  --chart-4: 330 45% 58%;
+  --chart-5: 270 30% 55%;
 
-  --app-font-sans: 'Noto Sans KR', 'Inter', sans-serif;
-  --app-font-serif: 'Noto Serif KR', Georgia, serif;
+  --app-font-sans: 'Noto Sans KR', 'Cormorant Garamond', sans-serif;
+  --app-font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: .5rem;
-  --shadow-2xs: 0px 1px 2px 0px rgba(20, 14, 8, 0.04);
-  --shadow-xs: 0px 1px 3px 0px rgba(20, 14, 8, 0.06);
-  --shadow-sm: 0px 2px 4px 0px rgba(20, 14, 8, 0.06), 0px 1px 2px -1px rgba(20, 14, 8, 0.04);
-  --shadow: 0px 2px 6px 0px rgba(20, 14, 8, 0.08), 0px 1px 3px -1px rgba(20, 14, 8, 0.05);
-  --shadow-md: 0px 4px 10px 0px rgba(20, 14, 8, 0.08), 0px 2px 4px -1px rgba(20, 14, 8, 0.05);
-  --shadow-lg: 0px 8px 20px 0px rgba(20, 14, 8, 0.08), 0px 4px 6px -1px rgba(20, 14, 8, 0.05);
-  --shadow-xl: 0px 12px 28px 0px rgba(20, 14, 8, 0.10), 0px 8px 10px -1px rgba(20, 14, 8, 0.06);
-  --shadow-2xl: 0px 16px 40px 0px rgba(20, 14, 8, 0.12);
+  --radius: .625rem;
+  --shadow-2xs: 0px 1px 2px 0px rgba(18, 12, 6, 0.04);
+  --shadow-xs: 0px 1px 3px 0px rgba(18, 12, 6, 0.05);
+  --shadow-sm: 0px 2px 6px 0px rgba(18, 12, 6, 0.05), 0px 1px 2px -1px rgba(18, 12, 6, 0.03);
+  --shadow: 0px 2px 8px 0px rgba(18, 12, 6, 0.07), 0px 1px 3px -1px rgba(18, 12, 6, 0.04);
+  --shadow-md: 0px 4px 14px 0px rgba(18, 12, 6, 0.07), 0px 2px 4px -1px rgba(18, 12, 6, 0.04);
+  --shadow-lg: 0px 8px 24px 0px rgba(18, 12, 6, 0.07), 0px 4px 6px -1px rgba(18, 12, 6, 0.04);
+  --shadow-xl: 0px 12px 32px 0px rgba(18, 12, 6, 0.09), 0px 8px 10px -1px rgba(18, 12, 6, 0.05);
+  --shadow-2xl: 0px 16px 48px 0px rgba(18, 12, 6, 0.10);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -160,6 +160,11 @@
   --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --destructive-border: hsl(var(--destructive));
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.65; transform: scale(1.08); }
 }
 
 @keyframes fadeSlideUp {
@@ -221,16 +226,52 @@
 
   .shadow-card {
     box-shadow:
-      0 1px 2px rgba(20, 14, 8, 0.04),
-      0 4px 16px rgba(20, 14, 8, 0.06),
-      0 1px 1px rgba(255, 255, 255, 0.9) inset;
+      0 1px 2px rgba(18, 12, 6, 0.03),
+      0 4px 18px rgba(18, 12, 6, 0.05),
+      0 0 0 1px rgba(195, 160, 90, 0.06),
+      0 1px 1px rgba(255, 252, 245, 0.95) inset;
   }
 
   .shadow-card-hover {
     box-shadow:
-      0 2px 4px rgba(20, 14, 8, 0.04),
-      0 12px 36px rgba(20, 14, 8, 0.10),
-      0 1px 1px rgba(255, 255, 255, 0.9) inset;
+      0 2px 4px rgba(18, 12, 6, 0.04),
+      0 12px 40px rgba(18, 12, 6, 0.08),
+      0 0 0 1px rgba(195, 160, 90, 0.12),
+      0 0 30px rgba(195, 155, 60, 0.07),
+      0 1px 1px rgba(255, 252, 245, 0.95) inset;
+  }
+
+  .glow-gold {
+    box-shadow:
+      0 0 20px rgba(195, 155, 60, 0.12),
+      0 0 60px rgba(195, 155, 60, 0.06);
+  }
+
+  .glow-gold-sm {
+    box-shadow:
+      0 0 12px rgba(195, 155, 60, 0.10),
+      0 0 30px rgba(195, 155, 60, 0.05);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(42 68% 42%) 0%, hsl(36 72% 56%) 50%, hsl(44 65% 48%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ornament-line::before,
+  .ornament-line::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(40 45% 75%), transparent);
   }
 }
 
