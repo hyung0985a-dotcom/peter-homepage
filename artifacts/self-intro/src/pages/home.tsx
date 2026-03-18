@@ -15,6 +15,8 @@ function Editable({
   children: React.ReactNode;
   id: string;
 }) {
+  const isDevMode = import.meta.env.DEV;
+  
   function toText(c: React.ReactNode): string {
     if (typeof c === "string") return c;
     if (typeof c === "number") return String(c);
@@ -23,23 +25,25 @@ function Editable({
   }
   const defaultText = toText(children).replace(/\s+/g, " ").trim();
   const [initHtml] = useState(
-    () => localStorage.getItem(`edit_${id}`) ?? defaultText
+    () => isDevMode ? (localStorage.getItem(`edit_${id}`) ?? defaultText) : defaultText
   );
 
   const save = (e: React.SyntheticEvent<HTMLElement>) => {
-    localStorage.setItem(`edit_${id}`, (e.currentTarget as HTMLElement).innerText);
+    if (isDevMode) {
+      localStorage.setItem(`edit_${id}`, (e.currentTarget as HTMLElement).innerText);
+    }
   };
 
   const AnyTag = Tag as React.ElementType;
   return (
     <AnyTag
-      contentEditable
+      contentEditable={isDevMode}
       suppressContentEditableWarning
       spellCheck={false}
-      onInput={save}
-      onBlur={save}
-      className={`outline-none cursor-text rounded transition-all duration-150
-        hover:bg-primary/5 focus:bg-primary/8 focus:ring-1 focus:ring-primary/20 px-1 -mx-1
+      onInput={isDevMode ? save : undefined}
+      onBlur={isDevMode ? save : undefined}
+      className={`outline-none ${isDevMode ? 'cursor-text' : 'cursor-default'} rounded transition-all duration-150
+        ${isDevMode ? 'hover:bg-primary/5 focus:bg-primary/8 focus:ring-1 focus:ring-primary/20 px-1 -mx-1' : ''}
         ${className}`}
       dangerouslySetInnerHTML={{ __html: initHtml }}
     />
@@ -240,10 +244,12 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 편집 안내 */}
-      <div className="fixed top-3 right-4 z-50 text-xs text-muted-foreground/50 bg-background/85 backdrop-blur-md border border-amber-200/40 rounded-full px-3 py-1.5 shadow-sm select-none">
-        ✏️ 텍스트를 클릭하면 직접 수정할 수 있어요 · 자동 저장됩니다
-      </div>
+      {/* 편집 안내 (개발 환경에서만 표시) */}
+      {import.meta.env.DEV && (
+        <div className="fixed top-3 right-4 z-50 text-xs text-muted-foreground/50 bg-background/85 backdrop-blur-md border border-amber-200/40 rounded-full px-3 py-1.5 shadow-sm select-none">
+          ✏️ 텍스트를 클릭하면 직접 수정할 수 있어요 · 자동 저장됩니다
+        </div>
+      )}
 
       {/* 1. HERO SECTION */}
       <Section className="min-h-[90vh] pt-32 pb-20 relative overflow-hidden">
