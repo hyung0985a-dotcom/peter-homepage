@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
-import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil, Link, Flower2, Users } from "lucide-react";
+import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil, Link } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -547,70 +547,7 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 5. SECRET DREAM */}
-      <Section className="min-h-screen relative overflow-hidden flex items-center justify-center">
-        {/* Deep dreamy background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-950 -z-10" />
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 rounded-full bg-violet-500/10 blur-[100px] -z-10 animate-[glowPulse_12s_ease-in-out_infinite]" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-rose-400/8 blur-[90px] -z-10 animate-[glowPulse_9s_ease-in-out_infinite_2s]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-indigo-400/5 blur-[120px] -z-10" />
-
-        <FadeIn className="w-full max-w-5xl mx-auto px-8 flex items-center justify-between gap-10">
-
-          {/* Left — Flower icon */}
-          <div className="flex flex-col items-center gap-5 flex-1">
-            <div
-              className="w-36 h-36 md:w-48 md:h-48 flex items-center justify-center rounded-3xl text-white/80 transition-all duration-500 hover:scale-105"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.18)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                boxShadow: "0 8px 32px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(255,255,255,0.06)",
-              }}
-            >
-              <Flower2 className="w-14 h-14 md:w-16 md:h-16" strokeWidth={1.0} />
-            </div>
-            <span className="text-xs font-light tracking-[0.25em] uppercase text-white/40">Flower</span>
-          </div>
-
-          {/* Center — Title */}
-          <div className="flex flex-col items-center text-center space-y-6 flex-[2]">
-            <p className="text-xs tracking-[0.4em] uppercase text-white/35 font-light">A whisper of the heart</p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white/90 leading-tight tracking-tight">
-              <Editable id="dream-title">Secret Dream</Editable>
-            </h2>
-            <div className="flex items-center gap-3 w-full max-w-xs">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-white/20" />
-              <span className="text-white/25 text-xs">✦</span>
-              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-white/20" />
-            </div>
-            <p className="text-white/45 text-sm font-light leading-relaxed max-w-xs">
-              <Editable id="dream-desc">마음 깊은 곳에 조용히 품고 있는 소망들을 적어보세요.</Editable>
-            </p>
-          </div>
-
-          {/* Right — Family icon */}
-          <div className="flex flex-col items-center gap-5 flex-1">
-            <div
-              className="w-36 h-36 md:w-48 md:h-48 flex items-center justify-center rounded-3xl text-white/80 transition-all duration-500 hover:scale-105"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.18)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                boxShadow: "0 8px 32px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(255,255,255,0.06)",
-              }}
-            >
-              <Users className="w-14 h-14 md:w-16 md:h-16" strokeWidth={1.0} />
-            </div>
-            <span className="text-xs font-light tracking-[0.25em] uppercase text-white/40">Family</span>
-          </div>
-
-        </FadeIn>
-      </Section>
-
-      {/* 6. LINKS & FOOTER */}
+      {/* 5. LINKS & FOOTER */}
       <FooterSection />
     </div>
   );
