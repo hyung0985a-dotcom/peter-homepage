@@ -101,7 +101,7 @@ function OrnamentDivider({ symbol = "✦" }: { symbol?: string }) {
 
 function FooterSection() {
   const blogUrl = localStorage.getItem("link_blog") ?? "";
-  const instaUrl = localStorage.getItem("link_instagram") ?? "";
+  const instaUrl = localStorage.getItem("link_instagram") || "https://www.instagram.com/black_vegetable_company?igsh=eWw2MDdxdXZ0ZGU1&utm_source=qr";
   const webUrl = localStorage.getItem("link_webpage") ?? "";
 
   const links = [
@@ -218,7 +218,7 @@ function FooterSection() {
 
 export default function Home() {
   const blogUrl = localStorage.getItem("link_blog") ?? "";
-  const instaUrl = localStorage.getItem("link_instagram") ?? "";
+  const instaUrl = localStorage.getItem("link_instagram") || "https://www.instagram.com/black_vegetable_company?igsh=eWw2MDdxdXZ0ZGU1&utm_source=qr";
 
   return (
     <div className="flex flex-col min-h-screen">
