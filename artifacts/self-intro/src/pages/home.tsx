@@ -97,15 +97,15 @@ function FooterSection() {
   const webUrl = localStorage.getItem("link_webpage") ?? "";
 
   const links = [
-    { href: blogUrl, icon: <BookOpen className="w-5 h-5" />, label: "블로그" },
-    { href: instaUrl, icon: <Instagram className="w-5 h-5" />, label: "인스타그램" },
-    { href: webUrl, icon: <Globe className="w-5 h-5" />, label: "웹페이지" },
+    { href: blogUrl, icon: <BookOpen className="w-12 h-12" strokeWidth={1.2} />, label: "Blog" },
+    { href: instaUrl, icon: <Instagram className="w-12 h-12" strokeWidth={1.2} />, label: "Instagram" },
+    { href: webUrl, icon: <Globe className="w-12 h-12" strokeWidth={1.2} />, label: "Christian web" },
   ];
 
   return (
-    <Section className="pb-12 pt-20">
-      <FadeIn className="space-y-10">
-        <div className="flex items-center justify-center gap-5">
+    <section className="min-h-screen flex flex-col items-center justify-center w-full py-20 border-t border-border/20">
+      <FadeIn className="flex flex-col items-center justify-center flex-1 w-full max-w-4xl mx-auto px-6">
+        <div className="flex items-center justify-around w-full gap-6 mb-16">
           {links.map(({ href, icon, label }) =>
             href ? (
               <a
@@ -114,31 +114,35 @@ function FooterSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                title={label}
-                className="w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all duration-200 hover:scale-110"
+                className="group flex flex-col items-center gap-5 flex-1"
               >
-                {icon}
+                <div className="w-32 h-32 md:w-40 md:h-40 flex items-center justify-center rounded-3xl border border-border text-muted-foreground group-hover:text-primary group-hover:border-primary/40 group-hover:bg-primary/5 transition-all duration-300 group-hover:scale-105 group-hover:shadow-lg">
+                  {icon}
+                </div>
+                <span className="text-sm font-medium tracking-wide text-muted-foreground group-hover:text-primary transition-colors duration-200">
+                  {label}
+                </span>
               </a>
             ) : (
-              <span
-                key={label}
-                aria-label={label}
-                title={label}
-                className="w-11 h-11 flex items-center justify-center rounded-full border border-border/40 text-muted-foreground/30"
-              >
-                {icon}
-              </span>
+              <div key={label} className="flex flex-col items-center gap-5 flex-1">
+                <div className="w-32 h-32 md:w-40 md:h-40 flex items-center justify-center rounded-3xl border border-border/30 text-muted-foreground/25">
+                  {icon}
+                </div>
+                <span className="text-sm font-medium tracking-wide text-muted-foreground/30">
+                  {label}
+                </span>
+              </div>
             )
           )}
         </div>
 
-        <div className="pt-8 text-center border-t border-border/40">
+        <div className="w-full text-center border-t border-border/40 pt-8">
           <p className="text-xs text-muted-foreground/60 tracking-wider">
             © {new Date().getFullYear()} <Editable id="footer-name" as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
           </p>
         </div>
       </FadeIn>
-    </Section>
+    </section>
   );
 }
 
