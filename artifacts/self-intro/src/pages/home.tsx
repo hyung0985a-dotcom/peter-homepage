@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
-import { BookOpen, Compass, Target, Instagram, Link2, Feather, Pencil } from "lucide-react";
+import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -91,82 +91,48 @@ function Card3D({ children, className = "" }: { children: React.ReactNode; class
   );
 }
 
-function LinkInput({
-  id,
-  icon,
-  label,
-  placeholder,
-  value,
-  onChange,
-}: {
-  id: string;
-  icon: React.ReactNode;
-  label: string;
-  placeholder: string;
-  value: string;
-  onChange: (v: string) => void;
-}) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-        {icon}
-        {label}
-      </label>
-      <input
-        id={id}
-        type="url"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background text-foreground
-          placeholder:text-muted-foreground/40 focus:outline-none focus:ring-1 focus:ring-primary/30
-          focus:border-primary/40 transition-all duration-150"
-      />
-    </div>
-  );
-}
-
 function FooterSection() {
-  const [instaUrl, setInstaUrl] = useState(() => localStorage.getItem("link_instagram") ?? "");
-  const [webUrl, setWebUrl] = useState(() => localStorage.getItem("link_webpage") ?? "");
-  const [blogUrl, setBlogUrl] = useState(() => localStorage.getItem("link_blog") ?? "");
+  const blogUrl = localStorage.getItem("link_blog") ?? "";
+  const instaUrl = localStorage.getItem("link_instagram") ?? "";
+  const webUrl = localStorage.getItem("link_webpage") ?? "";
 
-  const save = (key: string, val: string) => localStorage.setItem(key, val);
+  const links = [
+    { href: blogUrl, icon: <BookOpen className="w-5 h-5" />, label: "블로그" },
+    { href: instaUrl, icon: <Instagram className="w-5 h-5" />, label: "인스타그램" },
+    { href: webUrl, icon: <Globe className="w-5 h-5" />, label: "웹페이지" },
+  ];
 
   return (
-    <Section className="pb-12 pt-24">
+    <Section className="pb-12 pt-20">
       <FadeIn className="space-y-10">
-        <h2 className="text-2xl font-serif text-foreground text-center">Link</h2>
-
-        <div className="max-w-sm mx-auto w-full bg-secondary/40 rounded-2xl border border-border/60 p-6 space-y-4">
-          <p className="text-xs text-muted-foreground/70 font-medium tracking-wide uppercase mb-2">링크 설정</p>
-          <LinkInput
-            id="blog-input"
-            icon={<BookOpen className="w-3.5 h-3.5" />}
-            label="블로그 주소"
-            placeholder="https://blog.naver.com/yourname"
-            value={blogUrl}
-            onChange={(v) => { setBlogUrl(v); save("link_blog", v); }}
-          />
-          <LinkInput
-            id="insta-input"
-            icon={<Instagram className="w-3.5 h-3.5" />}
-            label="인스타그램 주소"
-            placeholder="https://instagram.com/yourname"
-            value={instaUrl}
-            onChange={(v) => { setInstaUrl(v); save("link_instagram", v); }}
-          />
-          <LinkInput
-            id="web-input"
-            icon={<Link2 className="w-3.5 h-3.5" />}
-            label="웹페이지 주소"
-            placeholder="https://notion.so/yourpage"
-            value={webUrl}
-            onChange={(v) => { setWebUrl(v); save("link_webpage", v); }}
-          />
+        <div className="flex items-center justify-center gap-5">
+          {links.map(({ href, icon, label }) =>
+            href ? (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className="w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all duration-200 hover:scale-110"
+              >
+                {icon}
+              </a>
+            ) : (
+              <span
+                key={label}
+                aria-label={label}
+                title={label}
+                className="w-11 h-11 flex items-center justify-center rounded-full border border-border/40 text-muted-foreground/30"
+              >
+                {icon}
+              </span>
+            )
+          )}
         </div>
 
-        <div className="pt-10 text-center border-t border-border/40">
+        <div className="pt-8 text-center border-t border-border/40">
           <p className="text-xs text-muted-foreground/60 tracking-wider">
             © {new Date().getFullYear()} <Editable id="footer-name" as="span">HONG GIL DONG</Editable>. ALL RIGHTS RESERVED.
           </p>
