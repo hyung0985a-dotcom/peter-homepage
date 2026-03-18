@@ -104,6 +104,14 @@ function FlowerImageSlot({ id }: { id: string }) {
   const [imgSrc, setImgSrc] = useState<string>(() => localStorage.getItem(storageKey) ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    // Clean up old wrongly-named keys to free localStorage space
+    const oldKey = `flower-img-flower-img-${id}`;
+    if (localStorage.getItem(oldKey)) {
+      localStorage.removeItem(oldKey);
+    }
+  }, [id]);
+
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -111,7 +119,11 @@ function FlowerImageSlot({ id }: { id: string }) {
     reader.onload = (ev) => {
       const result = ev.target?.result as string;
       setImgSrc(result);
-      localStorage.setItem(storageKey, result);
+      try {
+        localStorage.setItem(storageKey, result);
+      } catch {
+        // localStorage quota exceeded — image shown in memory only
+      }
     };
     reader.readAsDataURL(file);
   };
@@ -681,7 +693,7 @@ export default function Home() {
           <div className="flex items-center justify-center gap-6 w-full">
 
             {/* Left image slot */}
-            <FlowerImageSlot id="flower-img-left" />
+            <FlowerImageSlot id="left" />
 
             {/* Flower icon card */}
             <div className="flex flex-col items-center gap-5 shrink-0">
@@ -707,7 +719,7 @@ export default function Home() {
             </div>
 
             {/* Right image slot */}
-            <FlowerImageSlot id="flower-img-right" />
+            <FlowerImageSlot id="right" />
 
           </div>
 
