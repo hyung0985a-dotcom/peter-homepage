@@ -1,6 +1,6 @@
 import { FadeIn } from "@/components/fade-in";
 import { Section } from "@/components/layout/section";
-import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil } from "lucide-react";
+import { BookOpen, Compass, Target, Instagram, Globe, Feather, Pencil, Link } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -108,7 +108,7 @@ function FooterSection() {
     {
       href: blogUrl,
       icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
-      label: "Blog",
+      label: "agapehouse",
       iconColor: "text-orange-400",
       labelColor: "text-orange-400/80",
       glassBg: "rgba(255,247,237,0.45)",
@@ -119,7 +119,7 @@ function FooterSection() {
     {
       href: instaUrl,
       icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
-      label: "Instagram",
+      label: "black vegetable",
       iconColor: "text-stone-700",
       labelColor: "text-stone-500/80",
       glassBg: "rgba(245,245,244,0.45)",
@@ -129,14 +129,14 @@ function FooterSection() {
     },
     {
       href: webUrl,
-      icon: <Globe className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
       label: "Christian web",
-      iconColor: "text-sky-400",
-      labelColor: "text-sky-400/80",
-      glassBg: "rgba(240,249,255,0.45)",
-      glassBorder: "rgba(186,230,253,0.50)",
-      glassGlow: "rgba(14,165,233,0.08)",
-      hoverGlow: "rgba(14,165,233,0.16)",
+      iconColor: "text-violet-400",
+      labelColor: "text-violet-400/80",
+      glassBg: "rgba(245,243,255,0.45)",
+      glassBorder: "rgba(221,214,254,0.50)",
+      glassGlow: "rgba(139,92,246,0.09)",
+      hoverGlow: "rgba(139,92,246,0.17)",
     },
   ];
 
