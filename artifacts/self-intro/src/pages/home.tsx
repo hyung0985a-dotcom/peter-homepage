@@ -248,7 +248,7 @@ export default function Home() {
 
           <div className="flex items-center gap-5 text-left">
             <img
-              src="/photo.jpg"
+              src="/profile.jpg"
               alt="프로필"
               className="w-24 h-24 rounded-xl object-cover border-2 border-border shadow-sm shrink-0"
             />
