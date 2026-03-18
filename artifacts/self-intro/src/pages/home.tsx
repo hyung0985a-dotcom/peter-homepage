@@ -15,36 +15,36 @@ function Editable({
   children: React.ReactNode;
   id: string;
 }) {
-  const ref = useRef<HTMLElement>(null);
+  function toText(c: React.ReactNode): string {
+    if (typeof c === "string") return c;
+    if (typeof c === "number") return String(c);
+    if (Array.isArray(c)) return c.map(toText).join("");
+    return "";
+  }
+  const defaultText = toText(children).replace(/\s+/g, " ").trim();
+  // Read from localStorage once at mount — dangerouslySetInnerHTML value never
+  // changes so React won't reconcile and overwrite what the user types.
+  const [initHtml] = useState(
+    () => localStorage.getItem(`edit_${id}`) ?? defaultText
+  );
 
-  useEffect(() => {
-    if (ref.current) {
-      const saved = localStorage.getItem(`edit_${id}`);
-      if (saved !== null) {
-        ref.current.innerText = saved;
-      }
-    }
-  }, [id]);
-
-  const handleInput = () => {
-    if (ref.current) {
-      localStorage.setItem(`edit_${id}`, ref.current.innerText);
-    }
+  const save = (e: React.SyntheticEvent<HTMLElement>) => {
+    localStorage.setItem(`edit_${id}`, (e.currentTarget as HTMLElement).innerText);
   };
 
+  const AnyTag = Tag as React.ElementType;
   return (
-    <Tag
-      ref={ref as React.Ref<HTMLElement & HTMLHeadingElement & HTMLParagraphElement>}
+    <AnyTag
       contentEditable
       suppressContentEditableWarning
       spellCheck={false}
-      onInput={handleInput}
+      onInput={save}
+      onBlur={save}
       className={`outline-none cursor-text rounded transition-all duration-150
         hover:bg-primary/5 focus:bg-primary/8 focus:ring-1 focus:ring-primary/20 px-1 -mx-1
         ${className}`}
-    >
-      {children}
-    </Tag>
+      dangerouslySetInnerHTML={{ __html: initHtml }}
+    />
   );
 }
 
