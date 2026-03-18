@@ -101,87 +101,21 @@ function OrnamentDivider({ symbol = "✦" }: { symbol?: string }) {
 
 function FlowerImageSlot({ id }: { id: string }) {
   const storageKey = `flower-img-${id}`;
-  const [imgSrc, setImgSrc] = useState<string>(() => localStorage.getItem(storageKey) ?? "");
-  useEffect(() => {
-    // Clean up old wrongly-named keys to free localStorage space
-    const oldKey = `flower-img-flower-img-${id}`;
-    if (localStorage.getItem(oldKey)) {
-      localStorage.removeItem(oldKey);
-    }
-  }, [id]);
+  const imgSrc = localStorage.getItem(storageKey) ?? "";
 
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const raw = ev.target?.result as string;
-      // Resize to max 600px and compress to JPEG 0.75 to fit localStorage
-      const img = new Image();
-      img.onload = () => {
-        const MAX = 600;
-        const scale = Math.min(1, MAX / Math.max(img.width, img.height));
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        ctx.drawImage(img, 0, 0, w, h);
-        const compressed = canvas.toDataURL("image/jpeg", 0.75);
-        setImgSrc(compressed);
-        try {
-          localStorage.setItem(storageKey, compressed);
-        } catch {
-          // still show in memory if storage is full
-        }
-      };
-      img.src = raw;
-    };
-    reader.readAsDataURL(file);
-  };
+  if (!imgSrc) return <div className="flex-1 max-w-[220px]" />;
 
   return (
     <div className="flex-1 flex flex-col items-center gap-3 max-w-[220px]">
-      <label
-        className="w-full aspect-square rounded-3xl overflow-hidden relative group transition-all duration-500 hover:scale-[1.03] cursor-pointer block"
+      <div
+        className="w-full aspect-square rounded-3xl overflow-hidden"
         style={{
-          background: imgSrc
-            ? "transparent"
-            : "linear-gradient(135deg, rgba(255,240,246,0.55) 0%, rgba(252,231,243,0.35) 50%, rgba(255,240,246,0.50) 100%)",
           border: "1px solid rgba(251,182,206,0.45)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
           boxShadow: "0 0 30px rgba(244,114,182,0.08), 0 8px 24px rgba(236,72,153,0.06), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(251,182,206,0.15)",
         }}
-        aria-label="이미지 추가"
       >
-        <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
-        {imgSrc ? (
-          <>
-            <img src={imgSrc} alt="flower slot" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <span className="text-white text-xs font-light tracking-widest">변경</span>
-            </div>
-          </>
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center text-pink-300"
-              style={{
-                background: "rgba(255,255,255,0.50)",
-                border: "1px solid rgba(251,182,206,0.50)",
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </div>
-            <span className="text-[10px] text-pink-300/70 font-light tracking-widest">이미지 추가</span>
-          </div>
-        )}
-      </label>
+        <img src={imgSrc} alt="flower slot" className="w-full h-full object-cover" />
+      </div>
     </div>
   );
 }
