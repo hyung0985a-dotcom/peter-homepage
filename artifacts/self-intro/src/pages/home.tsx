@@ -99,6 +99,68 @@ function OrnamentDivider({ symbol = "✦" }: { symbol?: string }) {
   );
 }
 
+function FlowerImageSlot({ id }: { id: string }) {
+  const storageKey = `flower-img-${id}`;
+  const [imgSrc, setImgSrc] = useState<string>(() => localStorage.getItem(storageKey) ?? "");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const result = ev.target?.result as string;
+      setImgSrc(result);
+      localStorage.setItem(storageKey, result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  return (
+    <div className="flex-1 flex flex-col items-center gap-3 max-w-[220px]">
+      <button
+        onClick={() => inputRef.current?.click()}
+        className="w-full aspect-square rounded-3xl overflow-hidden relative group transition-all duration-500 hover:scale-[1.03]"
+        style={{
+          background: imgSrc
+            ? "transparent"
+            : "linear-gradient(135deg, rgba(255,240,246,0.55) 0%, rgba(252,231,243,0.35) 50%, rgba(255,240,246,0.50) 100%)",
+          border: "1px solid rgba(251,182,206,0.45)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          boxShadow: "0 0 30px rgba(244,114,182,0.08), 0 8px 24px rgba(236,72,153,0.06), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(251,182,206,0.15)",
+        }}
+        aria-label="이미지 추가"
+      >
+        {imgSrc ? (
+          <>
+            <img src={imgSrc} alt="flower slot" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-white text-xs font-light tracking-widest">변경</span>
+            </div>
+          </>
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-3">
+            <div
+              className="w-12 h-12 rounded-full flex items-center justify-center text-pink-300"
+              style={{
+                background: "rgba(255,255,255,0.50)",
+                border: "1px solid rgba(251,182,206,0.50)",
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </div>
+            <span className="text-[10px] text-pink-300/70 font-light tracking-widest">이미지 추가</span>
+          </div>
+        )}
+      </button>
+      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
+    </div>
+  );
+}
+
 function FooterSection() {
   const webUrl = localStorage.getItem("link_webpage") ?? "";
 
@@ -615,27 +677,38 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Flower icon card */}
-          <div className="flex flex-col items-center gap-5">
-            <div
-              className="w-44 h-44 md:w-56 md:h-56 flex items-center justify-center rounded-3xl text-pink-400 transition-all duration-500 hover:scale-105"
-              style={{
-                background: "linear-gradient(135deg, rgba(255,240,246,0.65) 0%, rgba(252,231,243,0.45) 50%, rgba(255,240,246,0.60) 100%)",
-                border: "1px solid rgba(251,182,206,0.55)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                boxShadow: "0 0 40px rgba(244,114,182,0.12), 0 8px 32px rgba(236,72,153,0.08), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(251,182,206,0.20)",
-              }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 60px rgba(244,114,182,0.22), 0 12px 40px rgba(236,72,153,0.14), inset 0 1px 0 rgba(255,255,255,0.80), inset 0 -1px 0 rgba(251,182,206,0.30)";
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(244,114,182,0.12), 0 8px 32px rgba(236,72,153,0.08), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(251,182,206,0.20)";
-              }}
-            >
-              <Flower2 className="w-20 h-20 md:w-24 md:h-24" strokeWidth={1.0} />
+          {/* Three-column layout: image | flower | image */}
+          <div className="flex items-center justify-center gap-6 w-full">
+
+            {/* Left image slot */}
+            <FlowerImageSlot id="flower-img-left" />
+
+            {/* Flower icon card */}
+            <div className="flex flex-col items-center gap-5 shrink-0">
+              <div
+                className="w-44 h-44 md:w-56 md:h-56 flex items-center justify-center rounded-3xl text-pink-400 transition-all duration-500 hover:scale-105"
+                style={{
+                  background: "linear-gradient(135deg, rgba(255,240,246,0.65) 0%, rgba(252,231,243,0.45) 50%, rgba(255,240,246,0.60) 100%)",
+                  border: "1px solid rgba(251,182,206,0.55)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  boxShadow: "0 0 40px rgba(244,114,182,0.12), 0 8px 32px rgba(236,72,153,0.08), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(251,182,206,0.20)",
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 60px rgba(244,114,182,0.22), 0 12px 40px rgba(236,72,153,0.14), inset 0 1px 0 rgba(255,255,255,0.80), inset 0 -1px 0 rgba(251,182,206,0.30)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 40px rgba(244,114,182,0.12), 0 8px 32px rgba(236,72,153,0.08), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(251,182,206,0.20)";
+                }}
+              >
+                <Flower2 className="w-20 h-20 md:w-24 md:h-24" strokeWidth={1.0} />
+              </div>
+              <span className="text-xs font-medium tracking-[0.3em] uppercase text-pink-400/80">Flower</span>
             </div>
-            <span className="text-xs font-medium tracking-[0.3em] uppercase text-pink-400/80">Flower</span>
+
+            {/* Right image slot */}
+            <FlowerImageSlot id="flower-img-right" />
+
           </div>
 
         </FadeIn>
