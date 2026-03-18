@@ -205,48 +205,35 @@ export default function Home() {
       </div>
 
       {/* 1. HERO SECTION */}
-      <Section className="min-h-[95vh] pt-32 pb-24 relative overflow-hidden">
-        {/* Warm sunrise background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-amber-50/60 via-background to-background -z-10" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(255,235,180,0.35),transparent)] -z-10" />
+      <Section className="min-h-[90vh] pt-32 pb-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-background to-secondary/30 -z-10" />
+        {/* Ambient orbs */}
+        <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-primary/5 blur-3xl -z-10 animate-[pulse_8s_ease-in-out_infinite]" />
+        <div className="absolute bottom-1/3 right-1/4 w-56 h-56 rounded-full bg-amber-200/20 blur-3xl -z-10 animate-[pulse_11s_ease-in-out_infinite_1s]" />
+        <div className="absolute top-1/2 right-1/3 w-40 h-40 rounded-full bg-stone-200/30 blur-2xl -z-10 animate-[pulse_9s_ease-in-out_infinite_2s]" />
 
-        {/* Ambient spiritual orbs */}
-        <div className="absolute top-[15%] left-[20%] w-80 h-80 rounded-full bg-amber-200/20 blur-[80px] -z-10 animate-[glowPulse_9s_ease-in-out_infinite]" />
-        <div className="absolute top-[30%] right-[18%] w-60 h-60 rounded-full bg-sky-200/15 blur-[70px] -z-10 animate-[glowPulse_12s_ease-in-out_infinite_1.5s]" />
-        <div className="absolute bottom-[20%] left-[35%] w-48 h-48 rounded-full bg-amber-100/25 blur-[60px] -z-10 animate-[glowPulse_8s_ease-in-out_infinite_3s]" />
-
-        <FadeIn delay={0.1} direction="up" className="flex flex-col items-center text-center space-y-10">
-          {/* Badge */}
-          <div className="inline-flex items-center rounded-full px-5 py-2 bg-amber-50/80 text-amber-800/70 text-xs font-light tracking-[0.2em] border border-amber-200/60 shadow-sm backdrop-blur-sm">
+        <FadeIn delay={0.1} direction="up" className="flex flex-col items-center text-center space-y-8">
+          <div className="inline-flex items-center rounded-full px-4 py-1.5 bg-secondary/80 text-muted-foreground text-sm font-medium border border-border/50 shadow-sm mb-4">
             <Editable id="hero-badge">기독교인이자 직장인으로 살아가는 사람</Editable>
           </div>
 
-          {/* Main tagline */}
-          <div className="space-y-3">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-foreground leading-[1.2] tracking-tight">
-              <Editable id="hero-tagline">"믿음으로 살고, 일상으로 증명하는 사람"</Editable>
-            </h1>
-          </div>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-foreground leading-[1.15] tracking-tight">
+            <Editable id="hero-tagline">"믿음으로 살고, 일상으로 증명하는 사람"</Editable>
+          </h1>
 
-          {/* Ornamental divider */}
-          <div className="flex items-center gap-4 w-full max-w-xs">
-            <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-amber-300/50" />
-            <Feather className="w-4 h-4 text-primary/40" strokeWidth={1} />
-            <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-amber-300/50" />
-          </div>
+          <div className="h-12 w-[1px] bg-border my-6"></div>
 
-          {/* Profile card */}
-          <div className="flex items-center gap-5 text-left self-start bg-white/60 backdrop-blur-sm border border-amber-200/50 rounded-2xl px-5 py-4 shadow-sm glow-gold-sm">
+          <div className="flex items-center gap-5 text-left self-start">
             <img
               src="/photo.jpg"
               alt="프로필"
-              className="w-24 h-24 rounded-xl object-cover border border-amber-200/60 shadow-sm shrink-0"
+              className="w-24 h-24 rounded-xl object-cover border-2 border-border shadow-sm shrink-0"
             />
-            <div className="space-y-2">
+            <div className="space-y-1">
               <h2 className="text-2xl font-serif font-medium text-foreground">
                 <Editable id="hero-name">홍길동</Editable>
               </h2>
-              <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-sm">
+              <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
                 <Editable id="hero-bio">
                   하루하루를 성실하게 살아가며, 신앙과 일상을 연결하려는 평범한 직장인입니다.
                   요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
