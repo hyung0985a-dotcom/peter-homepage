@@ -217,6 +217,9 @@ function FooterSection() {
 }
 
 export default function Home() {
+  const blogUrl = localStorage.getItem("link_blog") ?? "";
+  const instaUrl = localStorage.getItem("link_instagram") ?? "";
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* 편집 안내 */}
@@ -249,7 +252,7 @@ export default function Home() {
               alt="프로필"
               className="w-24 h-24 rounded-xl object-cover border-2 border-border shadow-sm shrink-0"
             />
-            <div className="space-y-1">
+            <div className="space-y-1 flex-1">
               <h2 className="text-2xl font-serif font-medium text-foreground">
                 <Editable id="hero-name">홍길동</Editable>
               </h2>
@@ -259,6 +262,69 @@ export default function Home() {
                   요란하지 않게, 그러나 분명한 방향을 가지고 걸어갑니다.
                 </Editable>
               </p>
+            </div>
+            {/* Social icon buttons */}
+            <div className="flex flex-col gap-2 shrink-0 self-center">
+              {blogUrl ? (
+                <a
+                  href={blogUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Blog"
+                  className="group w-11 h-11 flex items-center justify-center rounded-2xl text-emerald-400 transition-all duration-300 hover:scale-110"
+                  style={{
+                    background: "rgba(236,253,245,0.50)",
+                    border: "1px solid rgba(167,243,208,0.50)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    boxShadow: "0 4px 16px rgba(16,185,129,0.10), inset 0 1px 0 rgba(255,255,255,0.55)",
+                  }}
+                >
+                  <BookOpen className="w-5 h-5" strokeWidth={1.3} />
+                </a>
+              ) : (
+                <div
+                  className="w-11 h-11 flex items-center justify-center rounded-2xl text-emerald-400 opacity-20"
+                  style={{
+                    background: "rgba(236,253,245,0.50)",
+                    border: "1px solid rgba(167,243,208,0.50)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                  }}
+                >
+                  <BookOpen className="w-5 h-5" strokeWidth={1.3} />
+                </div>
+              )}
+              {instaUrl ? (
+                <a
+                  href={instaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="group w-11 h-11 flex items-center justify-center rounded-2xl text-pink-400 transition-all duration-300 hover:scale-110"
+                  style={{
+                    background: "rgba(253,242,248,0.50)",
+                    border: "1px solid rgba(251,207,232,0.55)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    boxShadow: "0 4px 16px rgba(236,72,153,0.09), inset 0 1px 0 rgba(255,255,255,0.55)",
+                  }}
+                >
+                  <Instagram className="w-5 h-5" strokeWidth={1.3} />
+                </a>
+              ) : (
+                <div
+                  className="w-11 h-11 flex items-center justify-center rounded-2xl text-pink-400 opacity-20"
+                  style={{
+                    background: "rgba(253,242,248,0.50)",
+                    border: "1px solid rgba(251,207,232,0.55)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                  }}
+                >
+                  <Instagram className="w-5 h-5" strokeWidth={1.3} />
+                </div>
+              )}
             </div>
           </div>
         </FadeIn>
