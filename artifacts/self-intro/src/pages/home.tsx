@@ -317,7 +317,7 @@ export default function Home() {
         >
           <div className="inline-flex items-center rounded-full px-4 py-1.5 bg-secondary/80 text-muted-foreground text-sm font-medium border border-border/50 shadow-sm mb-4">
             <Editable id="hero-badge">
-              기독교인이자 직장인으로 살아가는 사람
+              기독교인으로 세상을 살아내는 이야기
             </Editable>
           </div>
 
@@ -335,13 +335,12 @@ export default function Home() {
             />
             <div className="space-y-1 flex-1">
               <h2 className="text-2xl font-serif font-medium text-foreground">
-                <Editable id="hero-name">홍길동</Editable>
+                <Editable id="hero-name">임형준</Editable>
               </h2>
               <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
                 <Editable id="hero-bio">
-                  하루하루를 성실하게 살아가며, 신앙과 일상을 연결하려는 평범한
-                  직장인입니다. 요란하지 않게, 그러나 분명한 방향을 가지고
-                  걸어갑니다.
+                  세상 속에서 하나님 나라의 가치로 살아가고 싶은 평범한 기독교인
+                  직장인입니다.
                 </Editable>
               </p>
             </div>
@@ -515,12 +514,12 @@ export default function Home() {
           <blockquote className="space-y-7">
             <p className="font-serif text-2xl md:text-3xl lg:text-4xl text-foreground leading-relaxed tracking-tight">
               <Editable id="scripture-verse">
-                "여호와는 나의 목자시니 내게 부족함이 없으리로다"
+                "사랑은 허다한 죄를 덮느니라"
               </Editable>
             </p>
             <footer>
               <span className="inline-block text-xs font-light tracking-[0.35em] text-primary/70 uppercase border border-primary/20 rounded-full px-4 py-1.5 bg-amber-50/60">
-                <Editable id="scripture-ref">시편 23:1</Editable>
+                <Editable id="scripture-ref">베드로전서 4:8</Editable>
               </span>
             </footer>
           </blockquote>
@@ -529,9 +528,8 @@ export default function Home() {
 
           <p className="text-muted-foreground leading-[2] text-base font-light max-w-lg">
             <Editable id="scripture-reflection">
-              바쁜 일상과 치열한 경쟁 속에서도 이 말씀 하나가 저를 붙들어줍니다.
-              모든 것이 그분의 손 안에 있다는 고요한 확신. 그 믿음이 저의 하루를
-              더 단단하게 만들어줍니다.
+              하나님께 받은 사랑을 일상 속에서 표현해내는 삶을 살아가고
+              싶습니다.
             </Editable>
           </p>
 
@@ -570,12 +568,12 @@ export default function Home() {
                 <p className="text-muted-foreground text-sm leading-relaxed font-light">
                   <strong className="text-foreground/80 block mb-2 font-medium text-sm">
                     <Editable id="values-title">
-                      성실함, 진정성, 깊이 있는 관계
+                      사랑은 사람을 살아가게끔 한다.
                     </Editable>
                   </strong>
                   <Editable id="values-desc">
-                    보이지 않는 곳에서도 책임을 다하고, 겉치레보다는 마음의
-                    진심을 담아 사람을 대합니다.
+                    하나님의 신실한 사랑, 예수 그리스도의 십자가 사랑을 세상에
+                    전하면서 살아가겠습니다.
                   </Editable>
                 </p>
               </div>
