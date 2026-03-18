@@ -203,11 +203,11 @@ export default function Home() {
 
           <div className="h-12 w-[1px] bg-border my-6"></div>
 
-          <div className="flex items-center gap-4 text-left w-full max-w-lg">
+          <div className="flex items-center gap-5 text-left self-start">
             <img
               src="/photo.jpg"
               alt="프로필"
-              className="w-14 h-14 rounded-full object-cover border-2 border-border shadow-sm shrink-0"
+              className="w-24 h-24 rounded-xl object-cover border-2 border-border shadow-sm shrink-0"
             />
             <div className="space-y-1">
               <h2 className="text-2xl font-serif font-medium text-foreground">
