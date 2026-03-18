@@ -97,16 +97,52 @@ function FooterSection() {
   const webUrl = localStorage.getItem("link_webpage") ?? "";
 
   const links = [
-    { href: blogUrl, icon: <BookOpen className="w-12 h-12" strokeWidth={1.2} />, label: "Blog" },
-    { href: instaUrl, icon: <Instagram className="w-12 h-12" strokeWidth={1.2} />, label: "Instagram" },
-    { href: webUrl, icon: <Globe className="w-12 h-12" strokeWidth={1.2} />, label: "Christian web" },
+    {
+      href: blogUrl,
+      icon: <BookOpen className="w-12 h-12" strokeWidth={1.2} />,
+      label: "Blog",
+      iconColor: "text-emerald-600",
+      bg: "bg-gradient-to-br from-emerald-50 to-green-100/80",
+      border: "border-emerald-200",
+      hoverBorder: "hover:border-emerald-400",
+      hoverBg: "hover:from-emerald-100 hover:to-green-200/80",
+      hoverShadow: "hover:shadow-emerald-200/60",
+      labelColor: "text-emerald-700",
+      glowColor: "rgba(16,185,129,0.12)",
+    },
+    {
+      href: instaUrl,
+      icon: <Instagram className="w-12 h-12" strokeWidth={1.2} />,
+      label: "Instagram",
+      iconColor: "text-pink-500",
+      bg: "bg-gradient-to-br from-pink-50 to-rose-100/80",
+      border: "border-pink-200",
+      hoverBorder: "hover:border-pink-400",
+      hoverBg: "hover:from-pink-100 hover:to-rose-200/80",
+      hoverShadow: "hover:shadow-pink-200/60",
+      labelColor: "text-pink-600",
+      glowColor: "rgba(236,72,153,0.12)",
+    },
+    {
+      href: webUrl,
+      icon: <Globe className="w-12 h-12" strokeWidth={1.2} />,
+      label: "Christian web",
+      iconColor: "text-sky-500",
+      bg: "bg-gradient-to-br from-sky-50 to-cyan-100/80",
+      border: "border-sky-200",
+      hoverBorder: "hover:border-sky-400",
+      hoverBg: "hover:from-sky-100 hover:to-cyan-200/80",
+      hoverShadow: "hover:shadow-sky-200/60",
+      labelColor: "text-sky-600",
+      glowColor: "rgba(14,165,233,0.12)",
+    },
   ];
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center w-full py-20 border-t border-border/20">
       <FadeIn className="flex flex-col items-center justify-center flex-1 w-full max-w-4xl mx-auto px-6">
         <div className="flex items-center justify-around w-full gap-6 mb-16">
-          {links.map(({ href, icon, label }) =>
+          {links.map(({ href, icon, label, iconColor, bg, border, hoverBorder, hoverBg, hoverShadow, labelColor }) =>
             href ? (
               <a
                 key={label}
@@ -116,19 +152,19 @@ function FooterSection() {
                 aria-label={label}
                 className="group flex flex-col items-center gap-5 flex-1"
               >
-                <div className="w-32 h-32 md:w-40 md:h-40 flex items-center justify-center rounded-3xl border border-border text-muted-foreground group-hover:text-primary group-hover:border-primary/40 group-hover:bg-primary/5 transition-all duration-300 group-hover:scale-105 group-hover:shadow-lg">
+                <div className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl border ${border} ${bg} ${iconColor} ${hoverBorder} ${hoverBg} transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl ${hoverShadow}`}>
                   {icon}
                 </div>
-                <span className="text-sm font-medium tracking-wide text-muted-foreground group-hover:text-primary transition-colors duration-200">
+                <span className={`text-sm font-semibold tracking-widest uppercase ${labelColor} transition-colors duration-200`}>
                   {label}
                 </span>
               </a>
             ) : (
               <div key={label} className="flex flex-col items-center gap-5 flex-1">
-                <div className="w-32 h-32 md:w-40 md:h-40 flex items-center justify-center rounded-3xl border border-border/30 text-muted-foreground/25">
+                <div className={`w-32 h-32 md:w-44 md:h-44 flex items-center justify-center rounded-3xl border ${border} ${bg} ${iconColor} opacity-30`}>
                   {icon}
                 </div>
-                <span className="text-sm font-medium tracking-wide text-muted-foreground/30">
+                <span className={`text-sm font-semibold tracking-widest uppercase ${labelColor} opacity-30`}>
                   {label}
                 </span>
               </div>
