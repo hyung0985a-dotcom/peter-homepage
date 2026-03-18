@@ -117,13 +117,29 @@ function FlowerImageSlot({ id }: { id: string }) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      const result = ev.target?.result as string;
-      setImgSrc(result);
-      try {
-        localStorage.setItem(storageKey, result);
-      } catch {
-        // localStorage quota exceeded — image shown in memory only
-      }
+      const raw = ev.target?.result as string;
+      // Resize to max 600px and compress to JPEG 0.75 to fit localStorage
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 600;
+        const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL("image/jpeg", 0.75);
+        setImgSrc(compressed);
+        try {
+          localStorage.setItem(storageKey, compressed);
+        } catch {
+          // still show in memory if storage is full
+        }
+      };
+      img.src = raw;
     };
     reader.readAsDataURL(file);
   };
