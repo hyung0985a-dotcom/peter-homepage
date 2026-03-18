@@ -211,58 +211,6 @@ function FooterSection() {
         </div>
       </FadeIn>
 
-      {/* Gold cross — bottom right */}
-      <div className="absolute bottom-8 right-8 flex flex-col items-center gap-3 select-none">
-        <div
-          className="w-20 h-20 flex items-center justify-center rounded-2xl transition-all duration-500 hover:scale-110 cursor-default"
-          style={{
-            background: "linear-gradient(135deg, rgba(255,248,220,0.55) 0%, rgba(255,215,0,0.18) 50%, rgba(255,248,220,0.45) 100%)",
-            border: "1px solid rgba(255,215,0,0.45)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            boxShadow: "0 0 32px rgba(255,200,0,0.22), 0 8px 24px rgba(180,140,0,0.12), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(255,200,0,0.20)",
-          }}
-          onMouseEnter={e => {
-            (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 48px rgba(255,200,0,0.38), 0 12px 32px rgba(180,140,0,0.18), inset 0 1px 0 rgba(255,255,255,0.80), inset 0 -1px 0 rgba(255,200,0,0.30)";
-          }}
-          onMouseLeave={e => {
-            (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 32px rgba(255,200,0,0.22), 0 8px 24px rgba(180,140,0,0.12), inset 0 1px 0 rgba(255,255,255,0.70), inset 0 -1px 0 rgba(255,200,0,0.20)";
-          }}
-        >
-          <svg
-            width="36" height="36" viewBox="0 0 36 36" fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient id="crossGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#FFE066" />
-                <stop offset="40%" stopColor="#FFD700" />
-                <stop offset="70%" stopColor="#C8960C" />
-                <stop offset="100%" stopColor="#FFE566" />
-              </linearGradient>
-              <filter id="crossGlow">
-                <feGaussianBlur stdDeviation="1.5" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            {/* vertical bar */}
-            <rect x="14" y="3" width="8" height="30" rx="2" fill="url(#crossGold)" filter="url(#crossGlow)" />
-            {/* horizontal bar */}
-            <rect x="3" y="11" width="30" height="8" rx="2" fill="url(#crossGold)" filter="url(#crossGlow)" />
-          </svg>
-        </div>
-        <span
-          className="text-xs font-light tracking-[0.3em] uppercase"
-          style={{
-            background: "linear-gradient(90deg, #C8960C, #FFD700, #C8960C)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          Main
-        </span>
-      </div>
     </section>
   );
 }
@@ -316,6 +264,53 @@ export default function Home() {
             </div>
             {/* Social icon buttons */}
             <div className="flex flex-col gap-2 shrink-0 self-center">
+              {/* Gold cross — Main */}
+              <div className="flex flex-col items-center gap-1">
+                <div
+                  className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(255,248,220,0.60) 0%, rgba(255,215,0,0.20) 50%, rgba(255,248,220,0.50) 100%)",
+                    border: "1px solid rgba(255,215,0,0.50)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    boxShadow: "0 0 18px rgba(255,200,0,0.25), 0 4px 14px rgba(180,140,0,0.10), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(255,200,0,0.20)",
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 28px rgba(255,200,0,0.42), 0 6px 20px rgba(180,140,0,0.16), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,200,0,0.30)";
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "0 0 18px rgba(255,200,0,0.25), 0 4px 14px rgba(180,140,0,0.10), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(255,200,0,0.20)";
+                  }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="crossGoldHero" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#FFE566" />
+                        <stop offset="40%" stopColor="#FFD700" />
+                        <stop offset="70%" stopColor="#C8960C" />
+                        <stop offset="100%" stopColor="#FFE566" />
+                      </linearGradient>
+                      <filter id="crossGlowHero">
+                        <feGaussianBlur stdDeviation="1.2" result="blur" />
+                        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                      </filter>
+                    </defs>
+                    <rect x="14" y="3" width="8" height="30" rx="2.5" fill="url(#crossGoldHero)" filter="url(#crossGlowHero)" />
+                    <rect x="3" y="11" width="30" height="8" rx="2.5" fill="url(#crossGoldHero)" filter="url(#crossGlowHero)" />
+                  </svg>
+                </div>
+                <span
+                  className="text-[8px] font-light tracking-[0.25em] uppercase leading-none"
+                  style={{
+                    background: "linear-gradient(90deg, #C8960C, #FFD700, #C8960C)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  Main
+                </span>
+              </div>
               {blogUrl ? (
                 <a
                   href={blogUrl}
