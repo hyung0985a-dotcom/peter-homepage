@@ -349,7 +349,7 @@ export default function Home() {
               {/* Gold cross — Main */}
               <div className="flex flex-col items-center gap-1">
                 <a
-                  href="https://bible-quiz-battle--hyung0985.replit.app"
+                  href="https://main-hub.replit.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Main"
