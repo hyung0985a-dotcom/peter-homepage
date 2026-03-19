@@ -164,9 +164,9 @@ function FooterSection() {
       hoverGlow: "rgba(251,146,60,0.18)",
     },
     {
-      href: "https://www.instagram.com/black_vegetable_company?igsh=eWw2MDdxdXZ0ZGU1&utm_source=qr",
-      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
-      label: "black vegetable",
+      href: "https://brunch.co.kr/@37e1ec0dbd874f9",
+      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
+      label: "brunch",
       iconColor: "text-stone-700",
       labelColor: "text-stone-500/80",
       glassBg: "rgba(245,245,244,0.45)",
