@@ -603,64 +603,6 @@ export default function Home() {
             </Card3D>
           </FadeIn>
         </div>
-
-        {/* 구분선 */}
-        <div className="ornament-line text-xs text-muted-foreground/40 tracking-[0.3em] select-none max-w-2xl mx-auto w-full my-8">
-          Projects
-        </div>
-
-        {/* 프로젝트 — 2열 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto w-full">
-          <FadeIn delay={0.1}>
-            <Card3D className="h-full">
-              <div className="bg-card p-8 rounded-2xl border border-sky-200/40 shadow-card hover:shadow-card-hover transition-all duration-500 h-full flex flex-col items-center text-center relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/50 to-transparent" />
-                <div className="w-12 h-12 bg-sky-50/80 rounded-full flex items-center justify-center mb-6">
-                  <BookOpen
-                    className="w-5 h-5 text-sky-500"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <h3 className="text-lg font-serif text-foreground mb-3">
-                  프로젝트 1
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed font-light">
-                  <strong className="text-foreground/80 block mb-2 font-medium text-sm">
-                    <Editable id="project-title">
-                      새가족 복음 굿즈 제작
-                    </Editable>
-                  </strong>
-                  <Editable id="project-desc">
-                    새가족들이 교회 안에서 따뜻하게 환영받고 예수님을 알아갈 수
-                    있도록 새가족용 굿즈 컨텐츠를 준비하고 있습니다.
-                  </Editable>
-                </p>
-              </div>
-            </Card3D>
-          </FadeIn>
-
-          <FadeIn delay={0.2}>
-            <Card3D className="h-full">
-              <div className="bg-card p-8 rounded-2xl border border-sky-200/40 shadow-card hover:shadow-card-hover transition-all duration-500 h-full flex flex-col items-center text-center relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/50 to-transparent" />
-                <div className="w-12 h-12 bg-sky-50/80 rounded-full flex items-center justify-center mb-6">
-                  <Pencil className="w-5 h-5 text-sky-500" strokeWidth={1.5} />
-                </div>
-                <h3 className="text-lg font-serif text-foreground mb-3">
-                  프로젝트 2
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed font-light">
-                  <strong className="text-foreground/80 block mb-2 font-medium text-sm">
-                    <Editable id="project2-title">기독교 서비스</Editable>
-                  </strong>
-                  <Editable id="project2-desc">
-                    기독교인들을 위한 개성있는 웹서비스를 제작하고 싶습니다.
-                  </Editable>
-                </p>
-              </div>
-            </Card3D>
-          </FadeIn>
-        </div>
       </Section>
 
       {/* 4. CURRENT LIFE */}
