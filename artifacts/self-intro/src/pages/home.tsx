@@ -322,7 +322,9 @@ export default function Home() {
           </div>
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-foreground leading-[1.15] tracking-tight">
-            <Editable id="hero-tagline">"기독교인 세상에서 살아남기"</Editable>
+            <Editable id="hero-tagline">"기독교인</Editable>
+            <br />
+            <Editable id="hero-tagline-2">세상에서 살아남기"</Editable>
           </h1>
 
           <div className="h-12 w-[1px] bg-border my-6"></div>
