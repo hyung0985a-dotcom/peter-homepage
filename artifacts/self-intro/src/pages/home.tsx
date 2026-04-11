@@ -248,7 +248,7 @@ function FooterSection() {
                         className="w-12 h-12 md:w-16 md:h-16 object-contain"
                       />
                     ) : (
-                      {icon}
+                      icon
                     )}
                   </div>
                   <span
@@ -278,7 +278,7 @@ function FooterSection() {
                         className="w-12 h-12 md:w-16 md:h-16 object-contain"
                       />
                     ) : (
-                      {icon}
+                      icon
                     )}
                   </div>
                   <span
