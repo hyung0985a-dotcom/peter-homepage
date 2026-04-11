@@ -154,7 +154,7 @@ function FooterSection() {
   const links = [
     {
       href: "https://www.instagram.com/jesus_agapaehouse?igsh=dnZzZnV5NnZqdHkx&utm_source=qr",
-      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <Smile className="w-12 h-12 text-black" strokeWidth={1.1} />,
       label: "agapehouse",
       iconColor: "text-orange-400",
       labelColor: "text-orange-400/80",
