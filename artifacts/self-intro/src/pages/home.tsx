@@ -188,7 +188,35 @@ function FooterSection() {
     },
     {
       href: "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr",
-      icon: <svg className="w-14 h-14 drop-shadow-[0_0_8px_rgba(255,215,0,0.35)]" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="instaHomeGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FFF7CC"/><stop offset="45%" stopColor="#FFD700"/><stop offset="100%" stopColor="#B8860B"/></linearGradient></defs><path d="M9 17.5 18 8l9 9.5V28H9v-10.5Z" stroke="url(#instaHomeGlow)" strokeWidth="1.8" strokeLinejoin="round"/><path d="M13 28v-7h10v7" stroke="url(#instaHomeGlow)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+      icon: (
+        <svg
+          className="w-14 h-14 drop-shadow-[0_0_8px_rgba(255,215,0,0.35)]"
+          viewBox="0 0 36 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="instaHomeGlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF7CC" />
+              <stop offset="45%" stopColor="#FFD700" />
+              <stop offset="100%" stopColor="#B8860B" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M9 17.5 18 8l9 9.5V28H9v-10.5Z"
+            stroke="url(#instaHomeGlow)"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M13 28v-7h10v7"
+            stroke="url(#instaHomeGlow)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
       label: "INSTAGRAM",
       iconColor: "text-black",
       labelColor: "text-black",
@@ -334,8 +362,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-foreground leading-[1.15] tracking-tight whitespace-pre-line">
-            <Editable id="hero-tagline">"기독교인
-세상에서 살아남기"</Editable>
+            <Editable id="hero-tagline">"기독교인 세상에서 살아남기"</Editable>
           </h1>
 
           <div className="h-12 w-[1px] bg-border my-6"></div>
@@ -365,16 +392,16 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Main"
-                className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(255,248,220,0.60) 0%, rgba(255,215,0,0.20) 50%, rgba(255,248,220,0.50) 100%)",
-                  border: "1px solid rgba(255,215,0,0.50)",
-                  backdropFilter: "blur(14px)",
-                  WebkitBackdropFilter: "blur(14px)",
-                  boxShadow:
-                    "0 0 18px rgba(255,200,0,0.25), 0 4px 14px rgba(180,140,0,0.10), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(255,200,0,0.20)",
-                }}
+                  className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(255,248,220,0.60) 0%, rgba(255,215,0,0.20) 50%, rgba(255,248,220,0.50) 100%)",
+                    border: "1px solid rgba(255,215,0,0.50)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    boxShadow:
+                      "0 0 18px rgba(255,200,0,0.25), 0 4px 14px rgba(180,140,0,0.10), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(255,200,0,0.20)",
+                  }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLDivElement).style.boxShadow =
                       "0 0 28px rgba(255,200,0,0.42), 0 6px 20px rgba(180,140,0,0.16), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,200,0,0.30)";
@@ -466,12 +493,31 @@ export default function Home() {
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <defs>
-                      <radialGradient id="lightBulbGlowHero" cx="50%" cy="40%" r="60%">
+                      <radialGradient
+                        id="lightBulbGlowHero"
+                        cx="50%"
+                        cy="40%"
+                        r="60%"
+                      >
                         <stop offset="0%" stopColor="#FFF8D6" stopOpacity="1" />
-                        <stop offset="55%" stopColor="#FFD84D" stopOpacity="0.95" />
-                        <stop offset="100%" stopColor="#F4B400" stopOpacity="1" />
+                        <stop
+                          offset="55%"
+                          stopColor="#FFD84D"
+                          stopOpacity="0.95"
+                        />
+                        <stop
+                          offset="100%"
+                          stopColor="#F4B400"
+                          stopOpacity="1"
+                        />
                       </radialGradient>
-                      <filter id="lightBulbShadowHero" x="-40%" y="-40%" width="180%" height="180%">
+                      <filter
+                        id="lightBulbShadowHero"
+                        x="-40%"
+                        y="-40%"
+                        width="180%"
+                        height="180%"
+                      >
                         <feGaussianBlur stdDeviation="1.3" result="blur" />
                         <feMerge>
                           <feMergeNode in="blur" />
@@ -504,9 +550,8 @@ export default function Home() {
                 </div>
                 <span
                   className="text-[8px] font-light tracking-[0.25em] uppercase leading-none text-black"
-                  style={{
-                  }}
-                  >
+                  style={{}}
+                >
                   STUDY
                 </span>
               </div>
@@ -697,7 +742,7 @@ export default function Home() {
             <div className="space-y-5 text-muted-foreground leading-[1.95] font-light text-sm md:text-base">
               <p>
                 <Editable id="life2-p1">
-                  "직장 영적 전쟁터이다."라는 말을 사회에 나와보니 뼈저리게
+                  "직장은 영적 전쟁터이다."라는 말을 사회에 나와보니 뼈저리게
                   실감하게 됩니다.
                 </Editable>
               </p>
@@ -788,7 +833,7 @@ export default function Home() {
                   strokeWidth={1.0}
                 />
               </div>
-                <span className="text-xs font-medium tracking-[0.3em] uppercase text-orange-300/80">
+              <span className="text-xs font-medium tracking-[0.3em] uppercase text-orange-300/80">
                 Flower
               </span>
             </div>
