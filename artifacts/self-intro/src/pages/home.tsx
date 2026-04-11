@@ -811,29 +811,29 @@ export default function Home() {
             {/* Flower icon card */}
             <div className="flex flex-col items-center gap-5 shrink-0">
               <div
-                className="w-44 h-44 md:w-56 md:h-56 flex items-center justify-center rounded-3xl text-orange-300 transition-all duration-500 hover:scale-105"
+                  className="w-44 h-44 md:w-56 md:h-56 flex items-center justify-center rounded-3xl text-pink-300 transition-all duration-500 hover:scale-105"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(255,247,237,0.72) 0%, rgba(254,215,170,0.40) 50%, rgba(255,237,213,0.66) 100%)",
-                  border: "1px solid rgba(251,191,36,0.28)",
+                    "linear-gradient(135deg, rgba(255,240,245,0.74) 0%, rgba(252,231,243,0.52) 50%, rgba(251,207,232,0.70) 100%)",
+                  border: "1px solid rgba(244,114,182,0.26)",
                   backdropFilter: "blur(20px)",
                   WebkitBackdropFilter: "blur(20px)",
                   boxShadow:
-                    "0 0 40px rgba(251,146,60,0.14), 0 8px 32px rgba(249,115,22,0.08), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(251,191,36,0.18)",
+                    "0 0 40px rgba(236,72,153,0.14), 0 8px 32px rgba(219,39,119,0.08), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(244,114,182,0.18)",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLDivElement).style.boxShadow =
-                    "0 0 60px rgba(251,146,60,0.24), 0 12px 40px rgba(249,115,22,0.14), inset 0 1px 0 rgba(255,255,255,0.82), inset 0 -1px 0 rgba(251,191,36,0.28)";
+                    "0 0 60px rgba(236,72,153,0.24), 0 12px 40px rgba(219,39,119,0.14), inset 0 1px 0 rgba(255,255,255,0.82), inset 0 -1px 0 rgba(244,114,182,0.28)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLDivElement).style.boxShadow =
-                    "0 0 40px rgba(251,146,60,0.14), 0 8px 32px rgba(249,115,22,0.08), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(251,191,36,0.18)";
+                    "0 0 40px rgba(236,72,153,0.14), 0 8px 32px rgba(219,39,119,0.08), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(244,114,182,0.18)";
                 }}
               >
-                <Flower2
-                  className="w-20 h-20 md:w-24 md:h-24"
-                  strokeWidth={1.0}
-                />
+                  <Flower2
+                    className="w-20 h-20 md:w-24 md:h-24"
+                    strokeWidth={1.0}
+                  />
               </div>
               <span className="text-xs font-medium tracking-[0.3em] uppercase text-orange-300/80">
                 Flower
