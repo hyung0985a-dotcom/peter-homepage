@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useState } from "react";
+import naverBlogIcon from "@assets/image_1775901736055.png";
 
 function Editable({
   as: Tag = "span",
@@ -240,7 +241,15 @@ function FooterSection() {
                         `0 8px 32px ${glassGlow}, inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.15)`;
                     }}
                   >
-                    {icon}
+                    {label === "BLOG" ? (
+                      <img
+                        src={naverBlogIcon}
+                        alt="Naver Blog"
+                        className="w-12 h-12 md:w-16 md:h-16 object-contain"
+                      />
+                    ) : (
+                      {icon}
+                    )}
                   </div>
                   <span
                     className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor} transition-colors duration-200`}
@@ -262,7 +271,15 @@ function FooterSection() {
                       WebkitBackdropFilter: "blur(16px)",
                     }}
                   >
-                    {icon}
+                    {label === "BLOG" ? (
+                      <img
+                        src={naverBlogIcon}
+                        alt="Naver Blog"
+                        className="w-12 h-12 md:w-16 md:h-16 object-contain"
+                      />
+                    ) : (
+                      {icon}
+                    )}
                   </div>
                   <span
                     className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor}`}
