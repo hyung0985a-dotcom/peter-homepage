@@ -174,6 +174,17 @@ function FooterSection() {
       glassGlow: "rgba(68,64,60,0.08)",
       hoverGlow: "rgba(68,64,60,0.14)",
     },
+    {
+      href: "https://blog.naver.com/hyung0985",
+      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
+      label: "BLOG",
+      iconColor: "text-violet-400",
+      labelColor: "text-violet-400/80",
+      glassBg: "rgba(245,243,255,0.45)",
+      glassBorder: "rgba(221,214,254,0.50)",
+      glassGlow: "rgba(139,92,246,0.09)",
+      hoverGlow: "rgba(139,92,246,0.17)",
+    },
   ];
 
   return (
