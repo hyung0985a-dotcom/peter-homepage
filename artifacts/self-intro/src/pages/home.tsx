@@ -204,13 +204,15 @@ function FooterSection() {
           </defs>
           <path
             d="M9 17.5 18 8l9 9.5V28H9v-10.5Z"
-            stroke="url(#instaHomeGlow)"
+            stroke="#111111"
+            strokeOpacity="0.78"
             strokeWidth="1.8"
             strokeLinejoin="round"
           />
           <path
             d="M13 28v-7h10v7"
-            stroke="url(#instaHomeGlow)"
+            stroke="#111111"
+            strokeOpacity="0.78"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
