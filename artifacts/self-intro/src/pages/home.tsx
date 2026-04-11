@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useState } from "react";
-import naverBlogIcon from "@assets/image_1775901736055.png";
 
 function Editable({
   as: Tag = "span",
@@ -177,7 +176,7 @@ function FooterSection() {
     },
     {
       href: "https://blog.naver.com/hyung0985",
-      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
       label: "BLOG",
       iconColor: "text-violet-400",
       labelColor: "text-violet-400/80",
@@ -241,15 +240,7 @@ function FooterSection() {
                         `0 8px 32px ${glassGlow}, inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.15)`;
                     }}
                   >
-                    {label === "BLOG" ? (
-                      <img
-                        src={naverBlogIcon}
-                        alt="Naver Blog"
-                        className="w-12 h-12 md:w-16 md:h-16 object-contain"
-                      />
-                    ) : (
-                      icon
-                    )}
+                    {icon}
                   </div>
                   <span
                     className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor} transition-colors duration-200`}
@@ -271,15 +262,7 @@ function FooterSection() {
                       WebkitBackdropFilter: "blur(16px)",
                     }}
                   >
-                    {label === "BLOG" ? (
-                      <img
-                        src={naverBlogIcon}
-                        alt="Naver Blog"
-                        className="w-12 h-12 md:w-16 md:h-16 object-contain"
-                      />
-                    ) : (
-                      icon
-                    )}
+                    {icon}
                   </div>
                   <span
                     className={`text-xs font-medium tracking-[0.2em] uppercase ${labelColor}`}
