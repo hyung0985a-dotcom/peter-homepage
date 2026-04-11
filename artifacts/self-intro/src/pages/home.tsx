@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useState } from "react";
-import naverBlogIcon from "@assets/image_1775901736055.png";
 
 function Editable({
   as: Tag = "span",
@@ -177,13 +176,7 @@ function FooterSection() {
     },
     {
       href: "https://blog.naver.com/hyung0985",
-      icon: (
-        <img
-          src={naverBlogIcon}
-          alt="Naver Blog"
-          className="w-12 h-12 object-contain"
-        />
-      ),
+      icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
       label: "BLOG",
       iconColor: "text-violet-400",
       labelColor: "text-violet-400/80",
