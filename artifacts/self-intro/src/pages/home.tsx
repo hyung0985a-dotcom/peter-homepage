@@ -353,15 +353,15 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Main"
-                  className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
+                className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
                   style={{
                     background:
-                      "linear-gradient(135deg, rgba(255,248,220,0.60) 0%, rgba(255,215,0,0.20) 50%, rgba(255,248,220,0.50) 100%)",
-                    border: "1px solid rgba(255,215,0,0.50)",
+                    "linear-gradient(135deg, rgba(255,243,224,0.78) 0%, rgba(251,146,60,0.42) 50%, rgba(255,219,172,0.72) 100%)",
+                  border: "1px solid rgba(249,115,22,0.34)",
                     backdropFilter: "blur(14px)",
                     WebkitBackdropFilter: "blur(14px)",
                     boxShadow:
-                      "0 0 18px rgba(255,200,0,0.25), 0 4px 14px rgba(180,140,0,0.10), inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(255,200,0,0.20)",
+                    "0 0 18px rgba(251,146,60,0.34), 0 4px 14px rgba(249,115,22,0.16), inset 0 1px 0 rgba(255,255,255,0.78), inset 0 -1px 0 rgba(251,146,60,0.22)",
                   }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLDivElement).style.boxShadow =
@@ -455,9 +455,9 @@ export default function Home() {
                   >
                     <defs>
                       <radialGradient id="lightBulbGlowHero" cx="50%" cy="40%" r="60%">
-                        <stop offset="0%" stopColor="#FFF8D6" stopOpacity="1" />
-                        <stop offset="55%" stopColor="#FFD84D" stopOpacity="0.95" />
-                        <stop offset="100%" stopColor="#F4B400" stopOpacity="1" />
+                        <stop offset="0%" stopColor="#FFF4CC" stopOpacity="1" />
+                        <stop offset="45%" stopColor="#FDBA74" stopOpacity="0.98" />
+                        <stop offset="100%" stopColor="#F97316" stopOpacity="1" />
                       </radialGradient>
                       <filter id="lightBulbShadowHero" x="-40%" y="-40%" width="180%" height="180%">
                         <feGaussianBlur stdDeviation="1.3" result="blur" />
@@ -474,17 +474,17 @@ export default function Home() {
                     />
                     <path
                       d="M14 26h8v2.2c0 1-0.8 1.8-1.8 1.8h-4.4c-1 0-1.8-0.8-1.8-1.8V26Z"
-                      fill="#D9A400"
+                      fill="#FB923C"
                     />
                     <path
                       d="M13 32h10"
-                      stroke="#C48A00"
+                      stroke="#EA580C"
                       strokeWidth="1.6"
                       strokeLinecap="round"
                     />
                     <path
                       d="M8 12l-2-1.2M28 12l2-1.2M18 2.5V0.8M5.5 22l-1.8.8M30.5 22l1.8.8"
-                      stroke="#FFE76A"
+                      stroke="#FDBA74"
                       strokeWidth="1.2"
                       strokeLinecap="round"
                     />
@@ -494,7 +494,7 @@ export default function Home() {
                   className="text-[8px] font-light tracking-[0.25em] uppercase leading-none"
                   style={{
                     background:
-                      "linear-gradient(90deg, #C8960C, #FFD700, #C8960C)",
+                      "linear-gradient(90deg, #EA580C, #FB923C, #F97316)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
