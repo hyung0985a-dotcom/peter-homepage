@@ -210,10 +210,10 @@ function FooterSection() {
       label: "INSTAGRAM",
       iconColor: "text-black",
       labelColor: "text-black",
-      glassBg: "rgba(245,243,255,0.45)",
-      glassBorder: "rgba(221,214,254,0.50)",
-      glassGlow: "rgba(139,92,246,0.09)",
-      hoverGlow: "rgba(139,92,246,0.17)",
+      glassBg: "rgba(255,255,255,0.12)",
+      glassBorder: "rgba(255,255,255,0.28)",
+      glassGlow: "rgba(255,255,255,0.10)",
+      hoverGlow: "rgba(255,255,255,0.18)",
     },
   ];
 
