@@ -188,14 +188,32 @@ function FooterSection() {
     },
     {
       href: "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr",
-      icon: <Smile className="w-12 h-12 text-black" strokeWidth={1.1} />,
+      icon: (
+        <svg
+          className="w-12 h-12"
+          viewBox="0 0 36 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="18" cy="18" r="12" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="14" cy="16" r="1.5" fill="currentColor" />
+          <circle cx="22" cy="16" r="1.5" fill="currentColor" />
+          <path
+            d="M12.5 21.5c1.8 2.2 4 3.2 5.5 3.2s3.7-1 5.5-3.2"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
       label: "INSTAGRAM",
-      iconColor: "text-white",
+      iconColor: "text-black",
       labelColor: "text-black",
-      glassBg: "rgba(255,255,255,0.12)",
-      glassBorder: "rgba(255,255,255,0.28)",
-      glassGlow: "rgba(255,255,255,0.10)",
-      hoverGlow: "rgba(255,255,255,0.18)",
+      glassBg: "rgba(255,255,255,0.38)",
+      glassBorder: "rgba(214,211,209,0.50)",
+      glassGlow: "rgba(68,64,60,0.08)",
+      hoverGlow: "rgba(68,64,60,0.14)",
     },
   ];
 
