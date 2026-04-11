@@ -491,13 +491,8 @@ export default function Home() {
                   </svg>
                 </div>
                 <span
-                  className="text-[8px] font-light tracking-[0.25em] uppercase leading-none"
+                  className="text-[8px] font-light tracking-[0.25em] uppercase leading-none text-black"
                   style={{
-                    background:
-                      "linear-gradient(90deg, #C8960C, #FFD700, #C8960C)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
                   }}
                   >
                   STUDY
