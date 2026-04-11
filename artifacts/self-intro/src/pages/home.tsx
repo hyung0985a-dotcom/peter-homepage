@@ -9,6 +9,7 @@ import {
   Feather,
   Pencil,
   Link,
+  Smile,
   Flower2,
 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -175,15 +176,15 @@ function FooterSection() {
       hoverGlow: "rgba(68,64,60,0.14)",
     },
     {
-      href: "https://blog.naver.com/hyung0985",
-      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
-      label: "BLOG",
-      iconColor: "text-violet-400",
-      labelColor: "text-violet-400/80",
-      glassBg: "rgba(245,243,255,0.45)",
-      glassBorder: "rgba(221,214,254,0.50)",
-      glassGlow: "rgba(139,92,246,0.09)",
-      hoverGlow: "rgba(139,92,246,0.17)",
+      href: "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr",
+      icon: <Smile className="w-12 h-12" strokeWidth={1.1} />,
+      label: "INSTAGRAM",
+      iconColor: "text-white",
+      labelColor: "text-white/90",
+      glassBg: "rgba(255,255,255,0.12)",
+      glassBorder: "rgba(255,255,255,0.28)",
+      glassGlow: "rgba(255,255,255,0.10)",
+      hoverGlow: "rgba(255,255,255,0.18)",
     },
   ];
 
