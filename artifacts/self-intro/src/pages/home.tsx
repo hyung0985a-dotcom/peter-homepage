@@ -500,7 +500,7 @@ export default function Home() {
                     backgroundClip: "text",
                   }}
                   >
-                  Light
+                  STUDY
                 </span>
               </div>
             </div>
