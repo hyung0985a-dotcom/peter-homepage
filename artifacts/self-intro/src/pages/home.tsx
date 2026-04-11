@@ -177,7 +177,7 @@ function FooterSection() {
     {
       href: "https://blog.naver.com/hyung0985",
       icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
-      label: "comming soon",
+      label: "BLOG",
       iconColor: "text-violet-400",
       labelColor: "text-violet-400/80",
       glassBg: "rgba(245,243,255,0.45)",
