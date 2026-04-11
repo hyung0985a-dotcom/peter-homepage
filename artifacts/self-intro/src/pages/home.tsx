@@ -154,7 +154,7 @@ function FooterSection() {
   const links = [
     {
       href: "https://www.instagram.com/jesus_agapaehouse?igsh=dnZzZnV5NnZqdHkx&utm_source=qr",
-      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
       label: "agapehouse",
       iconColor: "text-orange-400",
       labelColor: "text-orange-400/80",
@@ -165,7 +165,7 @@ function FooterSection() {
     },
     {
       href: "https://brunch.co.kr/@37e1ec0dbd874f9",
-      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
       label: "brunch",
       iconColor: "text-stone-700",
       labelColor: "text-stone-500/80",
@@ -176,7 +176,7 @@ function FooterSection() {
     },
     {
       href: "https://blog.naver.com/hyung0985",
-      icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <BookOpen className="w-12 h-12" strokeWidth={1.1} />,
       label: "BLOG",
       iconColor: "text-violet-400",
       labelColor: "text-violet-400/80",
