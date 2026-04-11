@@ -188,7 +188,7 @@ function FooterSection() {
     },
     {
       href: "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr",
-      icon: <Link className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <svg className="w-12 h-12" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17.5 18 8l9 9.5V28H9v-10.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M13 28v-7h10v7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
       label: "INSTAGRAM",
       iconColor: "text-black",
       labelColor: "text-black",
