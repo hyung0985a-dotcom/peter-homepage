@@ -185,6 +185,17 @@ function FooterSection() {
       glassGlow: "rgba(139,92,246,0.09)",
       hoverGlow: "rgba(139,92,246,0.17)",
     },
+    {
+      href: "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr",
+      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
+      label: "INSTAGRAM",
+      iconColor: "text-white",
+      labelColor: "text-white/90",
+      glassBg: "rgba(255,255,255,0.12)",
+      glassBorder: "rgba(255,255,255,0.28)",
+      glassGlow: "rgba(255,255,255,0.10)",
+      hoverGlow: "rgba(255,255,255,0.18)",
+    },
   ];
 
   return (
