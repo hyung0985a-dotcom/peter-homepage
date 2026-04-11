@@ -242,7 +242,7 @@ function FooterSection() {
           <OrnamentDivider symbol="✦" />
         </div>
 
-        <div className="flex items-center justify-center w-full gap-2 md:gap-6 mb-16 flex-wrap max-[767px]:[&>*:nth-child(1)]:order-1 max-[767px]:[&>*:nth-child(2)]:order-2 max-[767px]:[&>*:nth-child(3)]:order-3 max-[767px]:[&>*:nth-child(4)]:order-4">
+        <div className="flex items-center justify-center w-full gap-2 md:gap-6 mb-16 flex-wrap max-[767px]:[&>*:nth-child(1)]:order-1 max-[767px]:[&>*:nth-child(2)]:order-2 max-[767px]:[&>*:nth-child(3)]:order-1 max-[767px]:[&>*:nth-child(4)]:order-2">
           {links.map(
             ({
               href,
