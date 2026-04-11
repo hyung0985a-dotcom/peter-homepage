@@ -9,6 +9,7 @@ import {
   Feather,
   Pencil,
   Link,
+  Smile,
   Flower2,
 } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -154,7 +155,7 @@ function FooterSection() {
   const links = [
     {
       href: "https://www.instagram.com/jesus_agapaehouse?igsh=dnZzZnV5NnZqdHkx&utm_source=qr",
-      icon: <Smile className="w-12 h-12 text-black" strokeWidth={1.1} />,
+      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
       label: "agapehouse",
       iconColor: "text-orange-400",
       labelColor: "text-orange-400/80",
@@ -187,7 +188,7 @@ function FooterSection() {
     },
     {
       href: "https://www.instagram.com/hyeongjun_be?igsh=MWViMHFidmg3endqOQ%3D%3D&utm_source=qr",
-      icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
+      icon: <Smile className="w-12 h-12 text-black" strokeWidth={1.1} />,
       label: "INSTAGRAM",
       iconColor: "text-white",
       labelColor: "text-black",
