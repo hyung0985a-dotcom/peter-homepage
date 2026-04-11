@@ -190,7 +190,7 @@ function FooterSection() {
       icon: <Instagram className="w-12 h-12" strokeWidth={1.1} />,
       label: "INSTAGRAM",
       iconColor: "text-white",
-      labelColor: "text-white/90",
+      labelColor: "text-black",
       glassBg: "rgba(255,255,255,0.12)",
       glassBorder: "rgba(255,255,255,0.28)",
       glassGlow: "rgba(255,255,255,0.10)",
