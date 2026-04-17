@@ -553,8 +553,10 @@ export default function Home() {
                 <span
                   className="text-[8px] font-light tracking-[0.25em] uppercase leading-none text-black"
                   style={{}}
-                >
+                  >
                   STUDY
+                  <br />
+                  (준비중)
                 </span>
               </div>
             </div>
