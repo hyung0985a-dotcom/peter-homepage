@@ -475,7 +475,10 @@ export default function Home() {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-1">
-                <div
+                <a
+                  href="https://study-hub-central-hyung0985a.replit.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-11 h-11 flex items-center justify-center rounded-2xl transition-all duration-400 hover:scale-110"
                   style={{
                     background:
@@ -549,7 +552,7 @@ export default function Home() {
                       strokeLinecap="round"
                     />
                   </svg>
-                </div>
+                </a>
                 <span
                   className="text-[8px] font-light tracking-[0.25em] uppercase leading-none text-black"
                   style={{}}
