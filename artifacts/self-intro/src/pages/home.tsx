@@ -386,7 +386,7 @@ export default function Home() {
                 </Editable>
               </p>
             </div>
-            <div className="flex flex-col gap-2 shrink-0 self-center">
+            <div className="flex flex-col gap-2 shrink-0 self-start">
               {/* Gold cross — Main */}
               <div className="flex flex-col items-center gap-1">
                 <a
